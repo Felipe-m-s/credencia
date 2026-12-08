@@ -1,0 +1,9 @@
+#resultado-checkin {
+  margin: 1rem 0;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  font-weight: bold;
+}
+#resultado-checkin:empty { display: none; }
+.checkin-ok { background: #d4edda; color: #14532d; }
+.checkin-erro { background: #f8d7da; color: #7f1d1d; }
