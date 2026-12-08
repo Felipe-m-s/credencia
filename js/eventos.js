@@ -3,6 +3,7 @@ import { icone } from "./icones.js";
 import { mostrarSkeleton } from "./skeleton.js";
 import { mostrarToast } from "./toast.js";
 import { confirmarAcao } from "./modal.js";
+import { criarEstadoVazio } from "./estado-vazio.js";
 
 const area = document.getElementById("area-eventos");
 const lista = document.getElementById("lista-eventos");
@@ -100,10 +101,30 @@ async function carregar() {
   msg.textContent = "";
   mostrarSkeleton(lista, 3, true);
   try {
-    const q = encodeURIComponent(busca.value.trim());
+    const termo = busca.value.trim();
+    const q = encodeURIComponent(termo);
     const { eventos } = await chamar(`eventos.php?q=${q}`);
+
+    if (!eventos.length) {
+      const vazio = criarEstadoVazio({
+        nomeIcone: "calendario",
+        titulo: termo ? "Nenhum evento encontrado" : "Nenhum evento disponível",
+        descricao: termo
+          ? `Não encontramos resultados para "${termo}". Tente outro termo ou limpe a busca.`
+          : "Assim que novos eventos forem cadastrados, eles aparecerão aqui.",
+        textoBotao: termo ? "Limpar busca" : "",
+        aoClicarBotao: termo
+          ? () => {
+              busca.value = "";
+              carregar();
+            }
+          : null,
+      });
+      lista.replaceChildren(vazio);
+      return;
+    }
+
     lista.replaceChildren(...eventos.map(criarItem));
-    msg.textContent = eventos.length ? "" : "Nenhum evento encontrado.";
   } catch (e) {
     lista.replaceChildren();
     msg.textContent = e.message;

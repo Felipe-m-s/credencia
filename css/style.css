@@ -1060,3 +1060,49 @@ button.perigo-cheio {
   color: #ffffff;
   border-color: transparent;
 }
+
+/* Estado vazio ilustrado */
+.estado-vazio {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 0.45rem;
+  padding: 2rem 1.25rem;
+  border-radius: var(--raio);
+  background: var(--superficie-elevada);
+  border: 1px dashed var(--borda-forte);
+}
+
+.estado-vazio-icone {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(129, 140, 248, 0.14);
+  border: 1px solid var(--borda-forte);
+  color: var(--primaria);
+  margin-bottom: 0.25rem;
+}
+
+.estado-vazio-icone .icone {
+  width: 22px;
+  height: 22px;
+}
+
+.estado-vazio-titulo {
+  font-size: 1.02rem;
+  color: var(--texto);
+}
+
+.estado-vazio-texto {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 0.88rem;
+  color: var(--suave);
+}
+
+.estado-vazio-btn {
+  margin-top: 0.5rem;
+}

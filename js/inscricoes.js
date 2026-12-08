@@ -3,6 +3,7 @@ import { icone } from "./icones.js";
 import { mostrarSkeleton } from "./skeleton.js";
 import { mostrarToast } from "./toast.js";
 import { confirmarAcao } from "./modal.js";
+import { criarEstadoVazio } from "./estado-vazio.js";
 
 const area = document.getElementById("area-inscricoes");
 const lista = document.getElementById("lista-inscricoes");
@@ -132,9 +133,23 @@ async function carregarInscricoes() {
   msg.textContent = "";
   mostrarSkeleton(lista, 2, false);
   try {
-    const { inscricoes } = await chamar("inscricoes.php");
+    const { inscricoes } = await chamar(`inscricoes.php?_=${Date.now()}`);
+
+    if (!inscricoes.length) {
+      const vazio = criarEstadoVazio({
+        nomeIcone: "ingresso",
+        titulo: "Você ainda não tem ingressos",
+        descricao: "Inscreva-se em um evento para gerar seu QR Code de credenciamento.",
+        textoBotao: "Explorar eventos",
+        aoClicarBotao: () => {
+          document.querySelector('.aba-btn[data-aba="eventos"]')?.click();
+        },
+      });
+      lista.replaceChildren(vazio);
+      return;
+    }
+
     lista.replaceChildren(...inscricoes.map(criarItem));
-    msg.textContent = inscricoes.length ? "" : "Você ainda não se inscreveu em nenhum evento.";
   } catch (e) {
     lista.replaceChildren();
     msg.textContent = e.message;
@@ -180,12 +195,6 @@ export function limparInscricoes() {
   area.hidden = true;
   lista.replaceChildren();
   msg.textContent = "";
-}
-
-export async function atualizarInscricoes() {
-  if (!area.hidden) {
-    await carregar();
-  }
 }
 
 export async function atualizarInscricoes() {
