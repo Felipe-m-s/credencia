@@ -1,7 +1,3 @@
-CREATE DATABASE IF NOT EXISTS credencia
-    CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE credencia;
-
 CREATE TABLE usuarios (
     id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     firebase_uid  VARCHAR(128) NOT NULL UNIQUE,

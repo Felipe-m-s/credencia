@@ -1,5 +1,6 @@
 # Credenciais
 config/conexao.php
+config/config.local.php
 .env
 
 # Testes locais
