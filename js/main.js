@@ -8,10 +8,21 @@ const btnSair = document.getElementById("btn-sair");
 btnLogin.addEventListener("click", () => loginGoogle().catch((e) => alert(e.message)));
 btnSair.addEventListener("click", sair);
 
-observarUsuario((usuario) => {
-  status.textContent = usuario ? `Logado como ${usuario.email}` : "Você não está logado.";
+observarUsuario(async (usuario) => {
   btnLogin.hidden = !!usuario;
   btnSair.hidden = !usuario;
+  if (!usuario) {
+    status.textContent = "Você não está logado.";
+    return;
+  }
+  status.textContent = "Verificando sessão...";
+  try {
+    const token = await usuario.getIdToken();
+    const { usuario: u } = await api("sessao.php", { method: "POST", token });
+    status.textContent = `Logado como ${u.nome} (${u.perfil})`;
+  } catch (e) {
+    status.textContent = `Erro: ${e.message}`;
+  }
 });
 
 document.getElementById("btn-ping").addEventListener("click", async () => {
