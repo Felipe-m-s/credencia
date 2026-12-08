@@ -111,9 +111,23 @@ function criarItem(insc) {
         instrucao.textContent = "Apresente este QR Code na entrada para check-in";
 
         const codigoTexto = document.createElement("small");
+        codigoTexto.className = "ingresso-codigo";
         codigoTexto.textContent = insc.codigo;
 
-        caixa.append(cabecalho, participanteBox, alvo, instrucao, codigoTexto);
+        const btnCopiar = document.createElement("button");
+        btnCopiar.type = "button";
+        btnCopiar.className = "secundario ingresso-copiar";
+        btnCopiar.textContent = "Copiar código";
+        btnCopiar.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(insc.codigo);
+            mostrarToast("Código copiado para a área de transferência!", "sucesso");
+          } catch {
+            mostrarToast("Não foi possível copiar automaticamente.", "erro");
+          }
+        });
+
+        caixa.append(cabecalho, participanteBox, alvo, instrucao, codigoTexto, btnCopiar);
         gerado = true;
       }
 
