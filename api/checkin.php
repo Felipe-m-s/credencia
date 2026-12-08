@@ -19,7 +19,7 @@ try {
 
     $pdo = Database::conn();
     $st = $pdo->prepare(
-        'SELECT i.id, i.checkin_em, e.titulo, e.organizador_id, e.status, u.nome
+        'SELECT i.id, i.checkin_em, e.id AS evento_id, e.titulo, e.organizador_id, e.status, u.nome
          FROM inscricoes i
          JOIN eventos e ON e.id = i.evento_id
          JOIN usuarios u ON u.id = i.usuario_id
@@ -44,7 +44,6 @@ try {
         ], 409);
     }
 
-    // O "AND checkin_em IS NULL" evita check-in duplo se duas leituras chegarem juntas
     $up = $pdo->prepare(
         'UPDATE inscricoes SET checkin_em = NOW() WHERE id = :id AND checkin_em IS NULL'
     );
@@ -53,7 +52,12 @@ try {
         json_response(['ok' => false, 'erro' => 'Check-in já realizado'], 409);
     }
 
-    json_response(['ok' => true, 'checkin' => ['nome' => $insc['nome'], 'evento' => $insc['titulo']]]);
+    json_response(['ok' => true, 'checkin' => [
+        'inscricao_id' => (int) $insc['id'],
+        'evento_id'    => (int) $insc['evento_id'],
+        'nome'         => $insc['nome'],
+        'evento'       => $insc['titulo'],
+    ]]);
 } catch (Throwable $e) {
     responder_erro($e);
 }

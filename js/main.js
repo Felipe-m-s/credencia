@@ -2,6 +2,7 @@ import { loginGoogle, sair, observarUsuario } from "./auth.js";
 import { iniciarEventos, limparEventos } from "./eventos.js";
 import { iniciarInscricoes, limparInscricoes } from "./inscricoes.js";
 import { iniciarCheckin, limparCheckin } from "./checkin.js";
+import { iniciarPresenca, limparPresenca } from "./presenca.js";
 import { api } from "./api.js";
 
 const status = document.getElementById("status-usuario");
@@ -19,6 +20,7 @@ observarUsuario(async (usuario) => {
     limparEventos();
     limparInscricoes();
     limparCheckin();
+    limparPresenca();
     return;
   }
   status.textContent = "Verificando sessão...";
@@ -29,6 +31,7 @@ observarUsuario(async (usuario) => {
     await iniciarEventos(u.perfil);
     await iniciarInscricoes();
     iniciarCheckin(u.perfil);
+    iniciarPresenca(u.perfil);
   } catch (e) {
     status.textContent = `Erro: ${e.message}`;
   }

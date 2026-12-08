@@ -1,4 +1,5 @@
 import { chamar } from "./servidor.js";
+import { registrarPresenca } from "./presenca.js";
 
 const area = document.getElementById("area-checkin");
 const btnScanner = document.getElementById("btn-scanner");
@@ -33,9 +34,10 @@ async function registrar(codigo, veioDaCamera) {
   if (veioDaCamera) await pararScanner("Ler próximo");
   resultado.className = "";
   resultado.textContent = "Verificando...";
-  try {
+    try {
     const { checkin } = await chamar("checkin.php", { method: "POST", corpo: { codigo } });
     mostrar(`✓ ${checkin.nome} confirmado(a) em "${checkin.evento}".`, true);
+    registrarPresenca(checkin).catch((e) => console.error("Painel não atualizou:", e));
   } catch (e) {
     mostrar(e.message, false);
   } finally {

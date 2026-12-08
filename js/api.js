@@ -8,7 +8,14 @@ export async function api(rota, { method = "GET", corpo = null, token = null } =
     headers,
     body: corpo ? JSON.stringify(corpo) : null,
   });
-  const dados = await resp.json();
+
+  const texto = await resp.text();
+  let dados;
+  try {
+    dados = JSON.parse(texto);
+  } catch {
+    throw new Error(`Resposta inesperada do servidor (HTTP ${resp.status})`);
+  }
   if (!resp.ok) throw new Error(dados.detalhe ?? dados.erro ?? "Erro na requisição");
   return dados;
 }
