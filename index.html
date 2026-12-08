@@ -1,18 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Credencia</title>
-</head>
-<body>
-  <h1>Credencia</h1>
-  <p id="status-usuario">Você não está logado.</p>
-  <button id="btn-login">Entrar com Google</button>
-  <button id="btn-sair" hidden>Sair</button>
-  <hr>
-  <button id="btn-ping">Testar conexão com o banco</button>
-  <pre id="saida-ping"></pre>
-  <script type="module" src="js/main.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Credencia</title>
+  </head>
+  <body>
+    <h1>Credencia</h1>
+    <p id="status-usuario">Você não está logado.</p>
+    <button id="btn-login">Entrar com Google</button>
+    <button id="btn-sair" hidden>Sair</button>
+    <hr />
+    <button id="btn-ping">Testar conexão com o banco</button>
+    <pre id="saida-ping"></pre>
+    <section id="area-eventos" hidden>
+      <hr />
+      <h2>Eventos</h2>
+
+      <form id="form-evento" hidden>
+        <h3>Novo evento</h3>
+        <input
+          id="ev-titulo"
+          placeholder="Título"
+          required
+          maxlength="150"
+        /><br />
+        <input
+          id="ev-local"
+          placeholder="Local"
+          required
+          maxlength="190"
+        /><br />
+        <input id="ev-data" type="datetime-local" required />
+        <input
+          id="ev-vagas"
+          type="number"
+          min="1"
+          placeholder="Vagas"
+          required
+        /><br />
+        <textarea
+          id="ev-descricao"
+          placeholder="Descrição (opcional)"
+        ></textarea
+        ><br />
+        <button type="submit">Criar evento</button>
+      </form>
+
+      <input
+        id="busca"
+        type="search"
+        placeholder="Buscar por título ou local"
+      />
+      <p id="msg-eventos"></p>
+      <ul id="lista-eventos"></ul>
+    </section>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
 </html>

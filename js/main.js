@@ -1,4 +1,5 @@
 import { loginGoogle, sair, observarUsuario } from "./auth.js";
+import { iniciarEventos, limparEventos } from "./eventos.js";
 import { api } from "./api.js";
 
 const status = document.getElementById("status-usuario");
@@ -13,6 +14,7 @@ observarUsuario(async (usuario) => {
   btnSair.hidden = !usuario;
   if (!usuario) {
     status.textContent = "Você não está logado.";
+    limparEventos();
     return;
   }
   status.textContent = "Verificando sessão...";
@@ -20,6 +22,7 @@ observarUsuario(async (usuario) => {
     const token = await usuario.getIdToken();
     const { usuario: u } = await api("sessao.php", { method: "POST", token });
     status.textContent = `Logado como ${u.nome} (${u.perfil})`;
+    await iniciarEventos(u.perfil);
   } catch (e) {
     status.textContent = `Erro: ${e.message}`;
   }

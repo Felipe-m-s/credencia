@@ -36,3 +36,9 @@ function responder_erro(Throwable $e, string $mensagem = 'Erro interno no servid
     }
     json_response($dados, 500);
 }
+
+function ler_json(): array
+{
+    $dados = json_decode((string) file_get_contents('php://input'), true);
+    return is_array($dados) ? $dados : [];
+}
