@@ -1106,3 +1106,42 @@ button.perigo-cheio {
 .estado-vazio-btn {
   margin-top: 0.5rem;
 }
+
+/* Rodapé técnico recolhido */
+.diagnostico-banco {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-sm);
+  padding: 0.55rem 0.8rem;
+}
+
+.diagnostico-banco summary {
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--suave);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.diagnostico-banco summary::-webkit-details-marker {
+  display: none;
+}
+
+.diagnostico-banco summary::after {
+  content: "+";
+  font-size: 0.95rem;
+  color: var(--primaria);
+}
+
+.diagnostico-banco[open] summary::after {
+  content: "−";
+}
+
+.diagnostico-corpo {
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--borda);
+}

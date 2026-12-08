@@ -12,6 +12,7 @@ const avatar = document.getElementById("avatar-usuario");
 const btnLogin = document.getElementById("btn-login");
 const btnSair = document.getElementById("btn-sair");
 const boasVindas = document.getElementById("boas-vindas");
+const diagnosticoBanco = document.getElementById("diagnostico-banco");
 
 const navAbas = document.getElementById("nav-abas");
 const botoesAba = [...navAbas.querySelectorAll(".aba-btn")];
@@ -74,6 +75,8 @@ for (const btn of botoesAba) {
 function configurarAbas(perfil) {
   perfilAtual = perfil;
   const ehOrg = perfil === "organizador";
+  diagnosticoBanco.hidden = !ehOrg;
+
   for (const btn of botoesAba) {
     if (btn.hasAttribute("data-apenas-org")) {
       btn.hidden = !ehOrg;
@@ -82,7 +85,6 @@ function configurarAbas(perfil) {
   navAbas.hidden = false;
   selecionarAba("eventos");
 }
-
 function ocultarAbas() {
   perfilAtual = null;
   abasPendentes.clear();
@@ -105,6 +107,9 @@ observarUsuario(async (usuario) => {
     avatar.hidden = true;
     avatar.removeAttribute("src");
     status.textContent = "Você não está logado.";
+    diagnosticoBanco.hidden = true;
+    diagnosticoBanco.open = false;
+    document.getElementById("saida-ping").textContent = "";
     ocultarAbas();
     limparEventos();
     limparInscricoes();

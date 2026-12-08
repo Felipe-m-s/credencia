@@ -137,11 +137,14 @@
     </main>
 
     <footer>
-      <button id="btn-ping" class="secundario">
-        Testar conexão com o banco
-      </button>
-      <pre id="saida-ping"></pre>
-    </footer>
+    <details id="diagnostico-banco" class="diagnostico-banco" hidden>
+      <summary>Diagnóstico técnico</summary>
+      <div class="diagnostico-corpo">
+        <button id="btn-ping" type="button" class="secundario">Testar conexão com o banco</button>
+        <pre id="saida-ping"></pre>
+      </div>
+    </details>
+  </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
