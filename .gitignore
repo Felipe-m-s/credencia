@@ -1,0 +1,26 @@
+# Credenciais
+config/conexao.php
+.env
+
+# Testes locais
+teste.php
+
+# Dependências (caso use Composer ou npm)
+vendor/
+node_modules/
+
+# Logs e temporários
+*.log
+*.tmp
+*.bak
+
+# Cópias compactadas do projeto
+*.zip
+*.rar
+
+# Editor e sistema operacional
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
