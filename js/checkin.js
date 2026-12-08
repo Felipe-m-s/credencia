@@ -83,3 +83,7 @@ export async function limparCheckin() {
   resultado.className = "";
   resultado.textContent = "";
 }
+
+export function pararScannerSeAtivo() {
+  if (scanner) return pararScanner();
+}

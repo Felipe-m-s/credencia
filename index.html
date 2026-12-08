@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
   <title>Credencia</title>
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <header class="topo">
@@ -19,6 +19,15 @@
     </div>
   </header>
 
+  <nav id="nav-abas" class="nav-abas" aria-label="Navegação principal" hidden>
+    <div class="nav-abas-conteudo">
+      <button type="button" class="aba-btn ativa" data-aba="eventos">Eventos</button>
+      <button type="button" class="aba-btn" data-aba="inscricoes">Ingressos</button>
+      <button type="button" class="aba-btn" data-aba="checkin" data-apenas-org hidden>Check-in</button>
+      <button type="button" class="aba-btn" data-aba="presenca" data-apenas-org hidden>Presença</button>
+    </div>
+  </nav>
+
   <main>
     <section id="boas-vindas" class="cartao">
       <h2>Credenciamento de eventos com QR Code</h2>
@@ -27,7 +36,7 @@
       <p>Entre com sua conta Google para começar.</p>
     </section>
 
-    <section id="area-eventos" class="cartao" hidden>
+    <section id="area-eventos" class="cartao" data-painel="eventos" hidden>
       <h2>Eventos</h2>
 
       <form id="form-evento" class="formulario" hidden>
@@ -57,31 +66,29 @@
       <ul id="lista-eventos"></ul>
     </section>
 
-    <section id="area-inscricoes" class="cartao" hidden>
+    <section id="area-inscricoes" class="cartao" data-painel="inscricoes" hidden>
       <h2>Minhas inscrições</h2>
       <p id="msg-inscricoes" class="msg"></p>
       <ul id="lista-inscricoes"></ul>
     </section>
 
-    <div class="duas-colunas">
-      <section id="area-checkin" class="cartao" hidden>
-        <h2>Check-in</h2>
-        <div id="resultado-checkin" role="status"></div>
-        <button id="btn-scanner">Abrir câmera</button>
-        <div id="leitor"></div>
-        <form id="form-codigo" class="codigo-manual">
-          <input id="codigo-manual" placeholder="Ou digite o código" maxlength="32" aria-label="Código da inscrição">
-          <button type="submit" class="secundario">Confirmar</button>
-        </form>
-      </section>
+    <section id="area-checkin" class="cartao" data-painel="checkin" hidden>
+      <h2>Check-in</h2>
+      <div id="resultado-checkin" role="status"></div>
+      <button id="btn-scanner">Abrir câmera</button>
+      <div id="leitor"></div>
+      <form id="form-codigo" class="codigo-manual">
+        <input id="codigo-manual" placeholder="Ou digite o código" maxlength="32" aria-label="Código da inscrição">
+        <button type="submit" class="secundario">Confirmar</button>
+      </form>
+    </section>
 
-      <section id="area-presenca" class="cartao" hidden>
-        <h2>Presença ao vivo</h2>
-        <p class="contador"><strong id="total-presencas">0</strong> check-ins registrados</p>
-        <p id="msg-presenca" class="msg"></p>
-        <ul id="lista-presencas"></ul>
-      </section>
-    </div>
+    <section id="area-presenca" class="cartao" data-painel="presenca" hidden>
+      <h2>Presença ao vivo</h2>
+      <p class="contador"><strong id="total-presencas">0</strong> check-ins registrados</p>
+      <p id="msg-presenca" class="msg"></p>
+      <ul id="lista-presencas"></ul>
+    </section>
   </main>
 
   <footer>

@@ -1,7 +1,7 @@
 import { loginGoogle, sair, observarUsuario } from "./auth.js";
 import { iniciarEventos, limparEventos } from "./eventos.js";
 import { iniciarInscricoes, limparInscricoes } from "./inscricoes.js";
-import { iniciarCheckin, limparCheckin } from "./checkin.js";
+import { iniciarCheckin, limparCheckin, pararScannerSeAtivo } from "./checkin.js";
 import { iniciarPresenca, limparPresenca } from "./presenca.js";
 import { api } from "./api.js";
 
@@ -10,6 +10,54 @@ const avatar = document.getElementById("avatar-usuario");
 const btnLogin = document.getElementById("btn-login");
 const btnSair = document.getElementById("btn-sair");
 const boasVindas = document.getElementById("boas-vindas");
+
+const navAbas = document.getElementById("nav-abas");
+const botoesAba = [...navAbas.querySelectorAll(".aba-btn")];
+const paineis = [...document.querySelectorAll("[data-painel]")];
+
+let perfilAtual = null;
+
+function selecionarAba(nome) {
+  if (!perfilAtual) return;
+
+  if (nome !== "checkin" && typeof pararScannerSeAtivo === "function") {
+    pararScannerSeAtivo();
+  }
+
+  for (const btn of botoesAba) {
+    const ativa = btn.dataset.aba === nome;
+    btn.classList.toggle("ativa", ativa);
+    btn.setAttribute("aria-selected", String(ativa));
+  }
+
+  for (const painel of paineis) {
+    painel.hidden = painel.dataset.painel !== nome;
+  }
+}
+
+for (const btn of botoesAba) {
+  btn.addEventListener("click", () => selecionarAba(btn.dataset.aba));
+}
+
+function configurarAbas(perfil) {
+  perfilAtual = perfil;
+  const ehOrg = perfil === "organizador";
+  for (const btn of botoesAba) {
+    if (btn.hasAttribute("data-apenas-org")) {
+      btn.hidden = !ehOrg;
+    }
+  }
+  navAbas.hidden = false;
+  selecionarAba("eventos");
+}
+
+function ocultarAbas() {
+  perfilAtual = null;
+  navAbas.hidden = true;
+  for (const painel of paineis) {
+    painel.hidden = true;
+  }
+}
 
 btnLogin.addEventListener("click", () => loginGoogle().catch((e) => alert(e.message)));
 btnSair.addEventListener("click", sair);
@@ -22,6 +70,7 @@ observarUsuario(async (usuario) => {
     avatar.hidden = true;
     avatar.removeAttribute("src");
     status.textContent = "Você não está logado.";
+    ocultarAbas();
     limparEventos();
     limparInscricoes();
     limparCheckin();
@@ -39,6 +88,7 @@ observarUsuario(async (usuario) => {
     const token = await usuario.getIdToken();
     const { usuario: u } = await api("sessao.php", { method: "POST", token });
     status.textContent = `Logado como ${u.nome} (${u.perfil})`;
+
     await iniciarEventos(u.perfil);
     await iniciarInscricoes({
       nome: u.nome,
@@ -46,6 +96,8 @@ observarUsuario(async (usuario) => {
     });
     iniciarCheckin(u.perfil);
     iniciarPresenca(u.perfil);
+
+    configurarAbas(u.perfil);
   } catch (e) {
     status.textContent = `Erro: ${e.message}`;
   }

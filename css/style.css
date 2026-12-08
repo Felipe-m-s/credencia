@@ -731,3 +731,79 @@ li p {
   border: 1px solid var(--ok-borda);
   color: var(--ok-tx);
 }
+
+/* Navegação por abas (barra inferior no mobile, topo no desktop) */
+.nav-abas {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: rgba(11, 15, 25, 0.94);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--borda);
+  padding: 0.45rem 0.65rem calc(0.45rem + env(safe-area-inset-bottom));
+}
+
+.nav-abas-conteudo {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.aba-btn {
+  flex: 1;
+  background: transparent;
+  color: var(--suave);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 0.55rem 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.aba-btn:hover {
+  filter: none;
+  color: var(--texto);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.aba-btn.ativa {
+  background: var(--superficie-elevada);
+  color: var(--texto);
+  border-color: var(--borda-forte);
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.22);
+}
+
+/* Espaço extra no fim da página para a barra fixa não cobrir o rodapé no celular */
+body {
+  padding-bottom: 4.5rem;
+}
+
+@media (min-width: 640px) {
+  body {
+    padding-bottom: 0;
+  }
+
+  .nav-abas {
+    position: sticky;
+    top: 57px;
+    bottom: auto;
+    border-top: none;
+    border-bottom: 1px solid var(--borda);
+    padding: 0.5rem 1.25rem;
+  }
+
+  .nav-abas-conteudo {
+    justify-content: flex-start;
+  }
+
+  .aba-btn {
+    flex: 0 1 auto;
+    padding: 0.5rem 1rem;
+    font-size: 0.88rem;
+  }
+}
