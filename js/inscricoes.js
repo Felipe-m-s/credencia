@@ -1,5 +1,6 @@
 import { chamar, formatarData } from "./servidor.js";
 import { icone } from "./icones.js";
+import { mostrarSkeleton } from "./skeleton.js";
 
 const area = document.getElementById("area-inscricoes");
 const lista = document.getElementById("lista-inscricoes");
@@ -61,13 +62,13 @@ function criarItem(insc) {
   if (insc.checkin_em) {
     const selo = document.createElement("span");
     selo.className = "selo ok";
-    selo.textContent = `Presença confirmada em ${formatarData(insc.checkin_em)}`;
+    selo.innerHTML = `${icone("check")} Presença confirmada em ${formatarData(insc.checkin_em)}`;
     acoes.append(selo);
     li.append(acoes);
   } else if (insc.status === "ativo") {
-    btnQr.innerHTML = `${icone("qrcode")} Ver ingresso`;
+    const btnQr = document.createElement("button");
     btnQr.className = "secundario";
-    btnQr.textContent = "Ver ingresso";
+    btnQr.innerHTML = `${icone("qrcode")} Ver ingresso`;
 
     const btnCancelar = document.createElement("button");
     btnCancelar.className = "perigo";
@@ -112,7 +113,10 @@ function criarItem(insc) {
         caixa.append(cabecalho, participanteBox, alvo, instrucao, codigoTexto);
         gerado = true;
       }
-      btnQr.innerHTML = caixa.hidden ? `${icone("qrcode")} Ver ingresso` : `${icone("qrcode")} Ocultar ingresso`;
+
+      btnQr.innerHTML = caixa.hidden
+        ? `${icone("qrcode")} Ver ingresso`
+        : `${icone("qrcode")} Ocultar ingresso`;
     });
 
     li.append(acoes, caixa);
@@ -123,11 +127,14 @@ function criarItem(insc) {
 }
 
 async function carregarInscricoes() {
+  msg.textContent = "";
+  mostrarSkeleton(lista, 2, false);
   try {
     const { inscricoes } = await chamar("inscricoes.php");
     lista.replaceChildren(...inscricoes.map(criarItem));
     msg.textContent = inscricoes.length ? "" : "Você ainda não se inscreveu em nenhum evento.";
   } catch (e) {
+    lista.replaceChildren();
     msg.textContent = e.message;
   }
 }

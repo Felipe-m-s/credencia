@@ -1,5 +1,6 @@
 import { chamar, formatarData } from "./servidor.js";
 import { icone } from "./icones.js";
+import { mostrarSkeleton } from "./skeleton.js";
 
 const area = document.getElementById("area-eventos");
 const lista = document.getElementById("lista-eventos");
@@ -94,12 +95,15 @@ function criarItem(ev) {
 }
 
 async function carregar() {
+  msg.textContent = "";
+  mostrarSkeleton(lista, 3, true);
   try {
     const q = encodeURIComponent(busca.value.trim());
     const { eventos } = await chamar(`eventos.php?q=${q}`);
     lista.replaceChildren(...eventos.map(criarItem));
     msg.textContent = eventos.length ? "" : "Nenhum evento encontrado.";
   } catch (e) {
+    lista.replaceChildren();
     msg.textContent = e.message;
   }
 }

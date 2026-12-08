@@ -873,3 +873,54 @@ button {
 #btn-scanner {
   width: 100%;
 }
+
+/* Skeleton loading */
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-card {
+  pointer-events: none;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.skeleton-linha {
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.08) 25%,
+    rgba(148, 163, 184, 0.2) 50%,
+    rgba(148, 163, 184, 0.08) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-titulo {
+  height: 16px;
+  width: 62%;
+}
+
+.skeleton-meta {
+  height: 12px;
+  width: 82%;
+}
+
+.skeleton-barra {
+  height: 7px;
+  width: 100%;
+  margin-top: 0.15rem;
+}
+
+.skeleton-botao {
+  height: 34px;
+  width: 128px;
+  border-radius: var(--raio-sm);
+  margin-top: 0.2rem;
+}
