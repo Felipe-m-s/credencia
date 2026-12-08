@@ -12,7 +12,6 @@ const avatar = document.getElementById("avatar-usuario");
 const btnLogin = document.getElementById("btn-login");
 const btnSair = document.getElementById("btn-sair");
 const boasVindas = document.getElementById("boas-vindas");
-const diagnosticoBanco = document.getElementById("diagnostico-banco");
 
 const navAbas = document.getElementById("nav-abas");
 const botoesAba = [...navAbas.querySelectorAll(".aba-btn")];
@@ -61,10 +60,12 @@ async function selecionarAba(nome) {
     painel.hidden = painel.dataset.painel !== nome;
   }
 
-  if (abasPendentes.has(nome)) {
-    abasPendentes.delete(nome);
-    if (nome === "eventos") await atualizarEventos();
-    if (nome === "inscricoes") await atualizarInscricoes();
+  if (nome === "inscricoes") {
+    abasPendentes.delete("inscricoes");
+    await atualizarInscricoes();
+  } else if (nome === "eventos" && abasPendentes.has("eventos")) {
+    abasPendentes.delete("eventos");
+    await atualizarEventos();
   }
 }
 
@@ -75,7 +76,6 @@ for (const btn of botoesAba) {
 function configurarAbas(perfil) {
   perfilAtual = perfil;
   const ehOrg = perfil === "organizador";
-  diagnosticoBanco.hidden = !ehOrg;
 
   for (const btn of botoesAba) {
     if (btn.hasAttribute("data-apenas-org")) {
@@ -85,6 +85,7 @@ function configurarAbas(perfil) {
   navAbas.hidden = false;
   selecionarAba("eventos");
 }
+
 function ocultarAbas() {
   perfilAtual = null;
   abasPendentes.clear();
@@ -92,6 +93,22 @@ function ocultarAbas() {
   for (const painel of paineis) {
     painel.hidden = true;
   }
+}
+
+function renderizarStatusUsuario(usuarioApi) {
+  const nomeFormatado = (usuarioApi.nome || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((parte) => parte.charAt(0).toUpperCase() + parte.slice(1))
+    .join(" ");
+
+  status.innerHTML = `
+    <span class="usuario-nome"></span>
+    <span class="perfil-badge"></span>
+  `;
+  status.querySelector(".usuario-nome").textContent = nomeFormatado || usuarioApi.nome;
+  status.querySelector(".perfil-badge").textContent = usuarioApi.perfil;
 }
 
 btnLogin.addEventListener("click", () =>
@@ -103,13 +120,11 @@ observarUsuario(async (usuario) => {
   boasVindas.hidden = !!usuario;
   btnLogin.hidden = !!usuario;
   btnSair.hidden = !usuario;
+
   if (!usuario) {
     avatar.hidden = true;
     avatar.removeAttribute("src");
     status.textContent = "Você não está logado.";
-    diagnosticoBanco.hidden = true;
-    diagnosticoBanco.open = false;
-    document.getElementById("saida-ping").textContent = "";
     ocultarAbas();
     limparEventos();
     limparInscricoes();
@@ -127,7 +142,7 @@ observarUsuario(async (usuario) => {
   try {
     const token = await usuario.getIdToken();
     const { usuario: u } = await api("sessao.php", { method: "POST", token });
-    status.textContent = `Logado como ${u.nome} (${u.perfil})`;
+    renderizarStatusUsuario(u);
 
     await iniciarEventos(u.perfil);
     await iniciarInscricoes({
