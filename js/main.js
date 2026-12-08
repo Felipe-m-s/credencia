@@ -3,6 +3,7 @@ import { iniciarEventos, limparEventos } from "./eventos.js";
 import { iniciarInscricoes, limparInscricoes } from "./inscricoes.js";
 import { iniciarCheckin, limparCheckin, pararScannerSeAtivo } from "./checkin.js";
 import { iniciarPresenca, limparPresenca } from "./presenca.js";
+import { icone } from "./icones.js";
 import { api } from "./api.js";
 
 const status = document.getElementById("status-usuario");
@@ -23,6 +24,21 @@ function selecionarAba(nome) {
   if (nome !== "checkin" && typeof pararScannerSeAtivo === "function") {
     pararScannerSeAtivo();
   }
+
+const iconesPorAba = {
+  eventos: "calendario",
+  inscricoes: "ingresso",
+  checkin: "camera",
+  presenca: "usuarios",
+};
+
+for (const btn of botoesAba) {
+  const nomeIcone = iconesPorAba[btn.dataset.aba];
+  const slotIcone = btn.querySelector(".aba-icone");
+  if (nomeIcone && slotIcone && !slotIcone.innerHTML) {
+    slotIcone.innerHTML = icone(nomeIcone);
+  }
+}
 
   for (const btn of botoesAba) {
     const ativa = btn.dataset.aba === nome;

@@ -1,4 +1,5 @@
 import { chamar, formatarData } from "./servidor.js";
+import { icone } from "./icones.js";
 
 const area = document.getElementById("area-inscricoes");
 const lista = document.getElementById("lista-inscricoes");
@@ -47,7 +48,10 @@ function criarItem(insc) {
 
   const info = document.createElement("div");
   info.className = "meta";
-  info.textContent = `${formatarData(insc.data_hora)} · ${insc.local}`;
+  info.innerHTML = `
+    <span class="meta-item">${icone("calendario")} ${formatarData(insc.data_hora)}</span>
+    <span class="meta-item">${icone("pin")} ${insc.local}</span>
+  `;
 
   li.append(titulo, info);
 
@@ -61,7 +65,7 @@ function criarItem(insc) {
     acoes.append(selo);
     li.append(acoes);
   } else if (insc.status === "ativo") {
-    const btnQr = document.createElement("button");
+    btnQr.innerHTML = `${icone("qrcode")} Ver ingresso`;
     btnQr.className = "secundario";
     btnQr.textContent = "Ver ingresso";
 
@@ -108,7 +112,7 @@ function criarItem(insc) {
         caixa.append(cabecalho, participanteBox, alvo, instrucao, codigoTexto);
         gerado = true;
       }
-      btnQr.textContent = caixa.hidden ? "Ver ingresso" : "Ocultar ingresso";
+      btnQr.innerHTML = caixa.hidden ? `${icone("qrcode")} Ver ingresso` : `${icone("qrcode")} Ocultar ingresso`;
     });
 
     li.append(acoes, caixa);

@@ -1,103 +1,150 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <title>Credencia</title>
-  <link rel="stylesheet" href="css/style.css?v=5">
-</head>
-<body>
-  <header class="topo">
-    <div class="topo-conteudo">
-      <h1>Credencia</h1>
-      <div class="usuario">
-        <img id="avatar-usuario" class="avatar" alt="Foto do perfil" referrerpolicy="no-referrer" hidden>
-        <span id="status-usuario">Você não está logado.</span>
-        <button id="btn-login">Entrar com Google</button>
-        <button id="btn-sair" class="secundario" hidden>Sair</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    />
+    <title>Credencia</title>
+    <link rel="stylesheet" href="css/style.css?v=6" />
+  </head>
+  <body>
+    <header class="topo">
+      <div class="topo-conteudo">
+        <h1>Credencia</h1>
+        <div class="usuario">
+          <img
+            id="avatar-usuario"
+            class="avatar"
+            alt="Foto do perfil"
+            referrerpolicy="no-referrer"
+            hidden
+          />
+          <span id="status-usuario">Você não está logado.</span>
+          <button id="btn-login">Entrar com Google</button>
+          <button id="btn-sair" class="secundario" hidden>Sair</button>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <nav id="nav-abas" class="nav-abas" aria-label="Navegação principal" hidden>
+    <nav id="nav-abas" class="nav-abas" aria-label="Navegação principal" hidden>
     <div class="nav-abas-conteudo">
-      <button type="button" class="aba-btn ativa" data-aba="eventos">Eventos</button>
-      <button type="button" class="aba-btn" data-aba="inscricoes">Ingressos</button>
-      <button type="button" class="aba-btn" data-aba="checkin" data-apenas-org hidden>Check-in</button>
-      <button type="button" class="aba-btn" data-aba="presenca" data-apenas-org hidden>Presença</button>
+      <button type="button" class="aba-btn ativa" data-aba="eventos">
+        <span class="aba-icone" aria-hidden="true"></span>
+        <span class="aba-rotulo">Eventos</span>
+      </button>
+      <button type="button" class="aba-btn" data-aba="inscricoes">
+        <span class="aba-icone" aria-hidden="true"></span>
+        <span class="aba-rotulo">Ingressos</span>
+      </button>
+      <button type="button" class="aba-btn" data-aba="checkin" data-apenas-org hidden>
+        <span class="aba-icone" aria-hidden="true"></span>
+        <span class="aba-rotulo">Check-in</span>
+      </button>
+      <button type="button" class="aba-btn" data-aba="presenca" data-apenas-org hidden>
+        <span class="aba-icone" aria-hidden="true"></span>
+        <span class="aba-rotulo">Presença</span>
+      </button>
     </div>
   </nav>
 
-  <main>
-    <section id="boas-vindas" class="cartao">
-      <h2>Credenciamento de eventos com QR Code</h2>
-      <p>Organizadores criam eventos e fazem o check-in lendo o QR Code pela câmera.
-         Participantes se inscrevem e recebem o próprio QR Code.</p>
-      <p>Entre com sua conta Google para começar.</p>
-    </section>
+    <main>
+      <section id="boas-vindas" class="cartao">
+        <h2>Credenciamento de eventos com QR Code</h2>
+        <p>
+          Organizadores criam eventos e fazem o check-in lendo o QR Code pela
+          câmera. Participantes se inscrevem e recebem o próprio QR Code.
+        </p>
+        <p>Entre com sua conta Google para começar.</p>
+      </section>
 
-    <section id="area-eventos" class="cartao" data-painel="eventos" hidden>
-      <h2>Eventos</h2>
+      <section id="area-eventos" class="cartao" data-painel="eventos" hidden>
+        <h2>Eventos</h2>
 
-      <form id="form-evento" class="formulario" hidden>
-        <h3>Novo evento</h3>
-        <label>Título
-          <input id="ev-titulo" required maxlength="150">
-        </label>
-        <label>Local
-          <input id="ev-local" required maxlength="190">
-        </label>
-        <div class="linha">
-          <label>Data e hora
-            <input id="ev-data" type="datetime-local" required>
+        <form id="form-evento" class="formulario" hidden>
+          <h3>Novo evento</h3>
+          <label
+            >Título
+            <input id="ev-titulo" required maxlength="150" />
           </label>
-          <label>Vagas
-            <input id="ev-vagas" type="number" min="1" required>
+          <label
+            >Local
+            <input id="ev-local" required maxlength="190" />
           </label>
-        </div>
-        <label>Descrição (opcional)
-          <textarea id="ev-descricao" rows="3"></textarea>
-        </label>
-        <button type="submit">Criar evento</button>
-      </form>
+          <div class="linha">
+            <label
+              >Data e hora
+              <input id="ev-data" type="datetime-local" required />
+            </label>
+            <label
+              >Vagas
+              <input id="ev-vagas" type="number" min="1" required />
+            </label>
+          </div>
+          <label
+            >Descrição (opcional)
+            <textarea id="ev-descricao" rows="3"></textarea>
+          </label>
+          <button type="submit">Criar evento</button>
+        </form>
 
-      <input id="busca" type="search" placeholder="Buscar por título ou local" aria-label="Buscar eventos">
-      <p id="msg-eventos" class="msg"></p>
-      <ul id="lista-eventos"></ul>
-    </section>
+        <input
+          id="busca"
+          type="search"
+          placeholder="Buscar por título ou local"
+          aria-label="Buscar eventos"
+        />
+        <p id="msg-eventos" class="msg"></p>
+        <ul id="lista-eventos"></ul>
+      </section>
 
-    <section id="area-inscricoes" class="cartao" data-painel="inscricoes" hidden>
-      <h2>Minhas inscrições</h2>
-      <p id="msg-inscricoes" class="msg"></p>
-      <ul id="lista-inscricoes"></ul>
-    </section>
+      <section
+        id="area-inscricoes"
+        class="cartao"
+        data-painel="inscricoes"
+        hidden
+      >
+        <h2>Minhas inscrições</h2>
+        <p id="msg-inscricoes" class="msg"></p>
+        <ul id="lista-inscricoes"></ul>
+      </section>
 
-    <section id="area-checkin" class="cartao" data-painel="checkin" hidden>
-      <h2>Check-in</h2>
-      <div id="resultado-checkin" role="status"></div>
-      <button id="btn-scanner">Abrir câmera</button>
-      <div id="leitor"></div>
-      <form id="form-codigo" class="codigo-manual">
-        <input id="codigo-manual" placeholder="Ou digite o código" maxlength="32" aria-label="Código da inscrição">
-        <button type="submit" class="secundario">Confirmar</button>
-      </form>
-    </section>
+      <section id="area-checkin" class="cartao" data-painel="checkin" hidden>
+        <h2>Check-in</h2>
+        <div id="resultado-checkin" role="status"></div>
+        <button id="btn-scanner">Abrir câmera</button>
+        <div id="leitor"></div>
+        <form id="form-codigo" class="codigo-manual">
+          <input
+            id="codigo-manual"
+            placeholder="Ou digite o código"
+            maxlength="32"
+            aria-label="Código da inscrição"
+          />
+          <button type="submit" class="secundario">Confirmar</button>
+        </form>
+      </section>
 
-    <section id="area-presenca" class="cartao" data-painel="presenca" hidden>
-      <h2>Presença ao vivo</h2>
-      <p class="contador"><strong id="total-presencas">0</strong> check-ins registrados</p>
-      <p id="msg-presenca" class="msg"></p>
-      <ul id="lista-presencas"></ul>
-    </section>
-  </main>
+      <section id="area-presenca" class="cartao" data-painel="presenca" hidden>
+        <h2>Presença ao vivo</h2>
+        <p class="contador">
+          <strong id="total-presencas">0</strong> check-ins registrados
+        </p>
+        <p id="msg-presenca" class="msg"></p>
+        <ul id="lista-presencas"></ul>
+      </section>
+    </main>
 
-  <footer>
-    <button id="btn-ping" class="secundario">Testar conexão com o banco</button>
-    <pre id="saida-ping"></pre>
-  </footer>
+    <footer>
+      <button id="btn-ping" class="secundario">
+        Testar conexão com o banco
+      </button>
+      <pre id="saida-ping"></pre>
+    </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-  <script type="module" src="js/main.js"></script>
-</body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </body>
 </html>

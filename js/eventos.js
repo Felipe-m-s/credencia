@@ -1,4 +1,5 @@
 import { chamar, formatarData } from "./servidor.js";
+import { icone } from "./icones.js";
 
 const area = document.getElementById("area-eventos");
 const lista = document.getElementById("lista-eventos");
@@ -47,7 +48,10 @@ function criarItem(ev) {
 
   const info = document.createElement("div");
   info.className = "meta";
-  info.textContent = `${formatarData(ev.data_hora)} · ${ev.local}`;
+  info.innerHTML = `
+    <span class="meta-item">${icone("calendario")} ${formatarData(ev.data_hora)}</span>
+    <span class="meta-item">${icone("pin")} ${ev.local}</span>
+  `;
 
   li.append(titulo, info, criarBarraVagas(ev.inscritos, ev.vagas));
 
@@ -63,7 +67,7 @@ function criarItem(ev) {
   if (Number(ev.inscrito) === 1) {
     const selo = document.createElement("span");
     selo.className = "selo ok";
-    selo.textContent = "Você está inscrito ✓";
+    selo.innerHTML = `${icone("check")} Você está inscrito`;
     acoes.append(selo);
   } else if (Number(ev.inscritos) >= Number(ev.vagas)) {
     const selo = document.createElement("span");

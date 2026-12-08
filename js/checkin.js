@@ -1,5 +1,6 @@
 import { chamar } from "./servidor.js";
 import { registrarPresenca } from "./presenca.js";
+import { icone } from "./icones.js";
 
 const area = document.getElementById("area-checkin");
 const btnScanner = document.getElementById("btn-scanner");
@@ -26,6 +27,7 @@ async function pararScanner(textoBotao = "Abrir câmera") {
     scanner = null;
   }
   btnScanner.textContent = textoBotao;
+  btnScanner.innerHTML = `${icone("camera")} ${textoBotao}`;
 }
 
 async function registrar(codigo, veioDaCamera) {
@@ -60,7 +62,7 @@ btnScanner.addEventListener("click", async () => {
       (texto) => registrar(texto.trim(), true),
       () => {}
     );
-    btnScanner.textContent = "Fechar câmera";
+    btnScanner.innerHTML = `${icone("camera")} Fechar câmera`;
   } catch (e) {
     scanner = null;
     mostrar(`Não foi possível abrir a câmera: ${e}`, false);
