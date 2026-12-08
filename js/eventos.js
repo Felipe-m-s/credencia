@@ -1,23 +1,10 @@
-import { auth } from "./firebase-config.js";
-import { api } from "./api.js";
+import { chamar, formatarData } from "./servidor.js";
 
 const area = document.getElementById("area-eventos");
 const lista = document.getElementById("lista-eventos");
 const form = document.getElementById("form-evento");
 const busca = document.getElementById("busca");
 const msg = document.getElementById("msg-eventos");
-
-async function chamar(rota, opcoes = {}) {
-  const token = await auth.currentUser.getIdToken();
-  return api(rota, { ...opcoes, token });
-}
-
-function formatarData(texto) {
-  return new Date(texto.replace(" ", "T")).toLocaleString("pt-BR", {
-    dateStyle: "short",
-    timeStyle: "short",
-  });
-}
 
 function criarItem(ev) {
   const li = document.createElement("li");
@@ -36,10 +23,25 @@ function criarItem(ev) {
     li.append(p);
   }
 
+  if (Number(ev.inscrito) === 1) {
+    const aviso = document.createElement("span");
+    aviso.textContent = "Você está inscrito ✓ ";
+    li.append(aviso);
+  } else if (Number(ev.inscritos) >= Number(ev.vagas)) {
+    const aviso = document.createElement("span");
+    aviso.textContent = "Lotado ";
+    li.append(aviso);
+  } else {
+    const btn = document.createElement("button");
+    btn.textContent = "Inscrever-se";
+    btn.addEventListener("click", () => inscrever(ev.id));
+    li.append(btn);
+  }
+
   if (Number(ev.meu) === 1) {
     const btn = document.createElement("button");
     btn.textContent = "Cancelar evento";
-    btn.addEventListener("click", () => cancelar(ev.id));
+    btn.addEventListener("click", () => cancelarEvento(ev.id));
     li.append(btn);
   }
   return li;
@@ -56,11 +58,24 @@ async function carregar() {
   }
 }
 
-async function cancelar(id) {
+async function inscrever(eventoId) {
+  try {
+    await chamar("inscricoes.php", {
+      method: "POST",
+      corpo: { acao: "inscrever", evento_id: eventoId },
+    });
+    document.dispatchEvent(new Event("inscricoes-mudaram"));
+  } catch (e) {
+    msg.textContent = e.message;
+    await carregar();
+  }
+}
+
+async function cancelarEvento(id) {
   if (!confirm("Cancelar este evento?")) return;
   try {
     await chamar("eventos.php", { method: "POST", corpo: { acao: "cancelar", id } });
-    await carregar();
+    document.dispatchEvent(new Event("inscricoes-mudaram"));
   } catch (e) {
     msg.textContent = e.message;
   }
@@ -91,6 +106,10 @@ let temporizador;
 busca.addEventListener("input", () => {
   clearTimeout(temporizador);
   temporizador = setTimeout(carregar, 300);
+});
+
+document.addEventListener("inscricoes-mudaram", () => {
+  if (!area.hidden) carregar();
 });
 
 export async function iniciarEventos(perfil) {

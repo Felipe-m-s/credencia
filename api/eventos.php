@@ -54,15 +54,22 @@ try {
         $usuario = usuario_logado();
         $busca = '%' . trim((string) ($_GET['q'] ?? '')) . '%';
 
-        $st = $pdo->prepare(
+                $st = $pdo->prepare(
             "SELECT e.id, e.titulo, e.descricao, e.local, e.data_hora, e.vagas,
-                    (e.organizador_id = :uid) AS meu,
-                    (SELECT COUNT(*) FROM inscricoes i WHERE i.evento_id = e.id) AS inscritos
-             FROM eventos e
-             WHERE e.status = 'ativo' AND (e.titulo LIKE :q1 OR e.local LIKE :q2)
-             ORDER BY e.data_hora"
+                    (e.organizador_id = :uid1) AS meu,
+                    (SELECT COUNT(*) FROM inscricoes i WHERE i.evento_id = e.id) AS inscritos,
+                    (SELECT COUNT(*) FROM inscricoes i2
+                        WHERE i2.evento_id = e.id AND i2.usuario_id = :uid2) AS inscrito
+            FROM eventos e
+            WHERE e.status = 'ativo' AND (e.titulo LIKE :q1 OR e.local LIKE :q2)
+            ORDER BY e.data_hora"
         );
-        $st->execute([':uid' => $usuario['id'], ':q1' => $busca, ':q2' => $busca]);
+        $st->execute([
+            ':uid1' => $usuario['id'],
+            ':uid2' => $usuario['id'],
+            ':q1'   => $busca,
+            ':q2'   => $busca,
+        ]);
         json_response(['ok' => true, 'eventos' => $st->fetchAll()]);
     }
 
