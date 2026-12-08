@@ -65,6 +65,24 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
+    <section id="area-checkin" hidden>
+      <hr />
+      <h2>Check-in</h2>
+      <button id="btn-scanner">Abrir câmera</button>
+      <div id="leitor" style="max-width: 320px"></div>
+      <form id="form-codigo">
+        <input
+          id="codigo-manual"
+          placeholder="Ou digite o código"
+          maxlength="32"
+        />
+        <button type="submit">Confirmar</button>
+      </form>
+      <p id="resultado-checkin"></p>
+    </section>
+
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
     <script type="module" src="js/main.js"></script>
   </body>
 </html>

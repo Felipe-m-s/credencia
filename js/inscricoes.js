@@ -35,6 +35,9 @@ function criarItem(insc) {
       caixa.hidden = !caixa.hidden;
       if (!caixa.hidden && !gerado) {
         new QRCode(caixa, { text: insc.codigo, width: 200, height: 200 });
+        const codigoTexto = document.createElement("small");
+        codigoTexto.textContent = insc.codigo;
+        caixa.append(codigoTexto);
         gerado = true;
       }
       btnQr.textContent = caixa.hidden ? "Ver QR Code" : "Ocultar QR Code";

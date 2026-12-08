@@ -15,6 +15,7 @@ final class Database
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES   => false,
             ]);
+            self::$pdo->exec("SET time_zone = '-03:00'");
         }
         return self::$pdo;
     }

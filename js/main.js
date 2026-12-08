@@ -1,6 +1,7 @@
 import { loginGoogle, sair, observarUsuario } from "./auth.js";
 import { iniciarEventos, limparEventos } from "./eventos.js";
 import { iniciarInscricoes, limparInscricoes } from "./inscricoes.js";
+import { iniciarCheckin, limparCheckin } from "./checkin.js";
 import { api } from "./api.js";
 
 const status = document.getElementById("status-usuario");
@@ -17,6 +18,7 @@ observarUsuario(async (usuario) => {
     status.textContent = "Você não está logado.";
     limparEventos();
     limparInscricoes();
+    limparCheckin();
     return;
   }
   status.textContent = "Verificando sessão...";
@@ -26,6 +28,7 @@ observarUsuario(async (usuario) => {
     status.textContent = `Logado como ${u.nome} (${u.perfil})`;
     await iniciarEventos(u.perfil);
     await iniciarInscricoes();
+    iniciarCheckin(u.perfil);
   } catch (e) {
     status.textContent = `Erro: ${e.message}`;
   }
