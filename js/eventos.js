@@ -2,6 +2,7 @@ import { chamar, formatarData } from "./servidor.js";
 import { icone } from "./icones.js";
 import { mostrarSkeleton } from "./skeleton.js";
 import { mostrarToast } from "./toast.js";
+import { confirmarAcao } from "./modal.js";
 
 const area = document.getElementById("area-eventos");
 const lista = document.getElementById("lista-eventos");
@@ -124,7 +125,14 @@ async function inscrever(eventoId) {
 }
 
 async function cancelarEvento(id) {
-  if (!confirm("Cancelar este evento?")) return;
+  const ok = await confirmarAcao({
+    titulo: "Cancelar evento?",
+    mensagem: "Os participantes inscritos verão o evento como cancelado e não poderão mais fazer check-in.",
+    textoConfirmar: "Sim, cancelar evento",
+    textoCancelar: "Manter evento",
+  });
+  if (!ok) return;
+
   try {
     await chamar("eventos.php", { method: "POST", corpo: { acao: "cancelar", id } });
     mostrarToast("Evento cancelado.", "info");
@@ -176,4 +184,10 @@ export function limparEventos() {
   area.hidden = true;
   lista.replaceChildren();
   msg.textContent = "";
+}
+
+export async function atualizarEventos() {
+  if (!area.hidden) {
+    await carregar();
+  }
 }

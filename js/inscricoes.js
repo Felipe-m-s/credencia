@@ -2,6 +2,7 @@ import { chamar, formatarData } from "./servidor.js";
 import { icone } from "./icones.js";
 import { mostrarSkeleton } from "./skeleton.js";
 import { mostrarToast } from "./toast.js";
+import { confirmarAcao } from "./modal.js";
 
 const area = document.getElementById("area-inscricoes");
 const lista = document.getElementById("lista-inscricoes");
@@ -141,7 +142,14 @@ async function carregarInscricoes() {
 }
 
 async function cancelarInscricao(eventoId) {
-  if (!confirm("Cancelar sua inscrição?")) return;
+  const ok = await confirmarAcao({
+    titulo: "Cancelar inscrição?",
+    mensagem: "Sua vaga será liberada para outro participante e o seu QR Code atual perderá a validade.",
+    textoConfirmar: "Sim, cancelar",
+    textoCancelar: "Manter inscrição",
+  });
+  if (!ok) return;
+
   try {
     await chamar("inscricoes.php", {
       method: "POST",
@@ -172,4 +180,16 @@ export function limparInscricoes() {
   area.hidden = true;
   lista.replaceChildren();
   msg.textContent = "";
+}
+
+export async function atualizarInscricoes() {
+  if (!area.hidden) {
+    await carregar();
+  }
+}
+
+export async function atualizarInscricoes() {
+  if (!area.hidden) {
+    await carregarInscricoes();
+  }
 }

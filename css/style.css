@@ -996,3 +996,67 @@ button {
     width: min(380px, calc(100vw - 2.5rem));
   }
 }
+
+/* Modal de confirmação */
+.modal-confirm {
+  width: min(400px, calc(100vw - 2rem));
+  max-width: 100%;
+  padding: 0;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  color: var(--texto);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+.modal-confirm::backdrop {
+  background: rgba(5, 8, 15, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.modal-confirm[open] {
+  animation: modal-entrar 0.18s ease-out;
+}
+
+@keyframes modal-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-corpo {
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.modal-titulo {
+  font-size: 1.08rem;
+  color: var(--texto);
+}
+
+.modal-texto {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--suave);
+  line-height: 1.45;
+}
+
+.modal-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+button.perigo-cheio {
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  color: #ffffff;
+  border-color: transparent;
+}
