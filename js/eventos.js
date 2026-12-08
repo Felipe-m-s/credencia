@@ -1,6 +1,7 @@
 import { chamar, formatarData } from "./servidor.js";
 import { icone } from "./icones.js";
 import { mostrarSkeleton } from "./skeleton.js";
+import { mostrarToast } from "./toast.js";
 
 const area = document.getElementById("area-eventos");
 const lista = document.getElementById("lista-eventos");
@@ -114,9 +115,10 @@ async function inscrever(eventoId) {
       method: "POST",
       corpo: { acao: "inscrever", evento_id: eventoId },
     });
+    mostrarToast("Inscrição confirmada com sucesso!", "sucesso");
     document.dispatchEvent(new Event("inscricoes-mudaram"));
   } catch (e) {
-    msg.textContent = e.message;
+    mostrarToast(e.message, "erro");
     await carregar();
   }
 }
@@ -125,9 +127,10 @@ async function cancelarEvento(id) {
   if (!confirm("Cancelar este evento?")) return;
   try {
     await chamar("eventos.php", { method: "POST", corpo: { acao: "cancelar", id } });
+    mostrarToast("Evento cancelado.", "info");
     document.dispatchEvent(new Event("inscricoes-mudaram"));
   } catch (e) {
-    msg.textContent = e.message;
+    mostrarToast(e.message, "erro");
   }
 }
 
@@ -146,9 +149,10 @@ form.addEventListener("submit", async (evento) => {
       },
     });
     form.reset();
+    mostrarToast("Evento criado!", "sucesso");
     await carregar();
   } catch (e) {
-    msg.textContent = e.message;
+    mostrarToast(e.message, "erro");
   }
 });
 

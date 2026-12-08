@@ -1,6 +1,7 @@
 import { chamar, formatarData } from "./servidor.js";
 import { icone } from "./icones.js";
 import { mostrarSkeleton } from "./skeleton.js";
+import { mostrarToast } from "./toast.js";
 
 const area = document.getElementById("area-inscricoes");
 const lista = document.getElementById("lista-inscricoes");
@@ -146,9 +147,10 @@ async function cancelarInscricao(eventoId) {
       method: "POST",
       corpo: { acao: "cancelar", evento_id: eventoId },
     });
+    mostrarToast("Inscrição cancelada.", "info");
     document.dispatchEvent(new Event("inscricoes-mudaram"));
   } catch (e) {
-    msg.textContent = e.message;
+    mostrarToast(e.message, "erro");
   }
 }
 
