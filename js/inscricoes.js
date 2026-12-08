@@ -4,6 +4,41 @@ const area = document.getElementById("area-inscricoes");
 const lista = document.getElementById("lista-inscricoes");
 const msg = document.getElementById("msg-inscricoes");
 
+let participanteAtual = { nome: "", foto: "" };
+
+function criarBlocoParticipante() {
+  const box = document.createElement("div");
+  box.className = "ingresso-participante";
+
+  if (participanteAtual.foto) {
+    const img = document.createElement("img");
+    img.className = "ingresso-avatar";
+    img.src = participanteAtual.foto;
+    img.alt = participanteAtual.nome || "Participante";
+    img.referrerPolicy = "no-referrer";
+    box.append(img);
+  } else {
+    const inicial = document.createElement("span");
+    inicial.className = "ingresso-avatar ingresso-iniciais";
+    inicial.textContent = (participanteAtual.nome || "P").trim().charAt(0).toUpperCase();
+    box.append(inicial);
+  }
+
+  const dados = document.createElement("div");
+  dados.className = "ingresso-dados";
+
+  const nome = document.createElement("strong");
+  nome.textContent = participanteAtual.nome || "Participante";
+
+  const status = document.createElement("span");
+  status.className = "ingresso-status";
+  status.textContent = "Inscrição Confirmada";
+
+  dados.append(nome, status);
+  box.append(dados);
+  return box;
+}
+
 function criarItem(insc) {
   const li = document.createElement("li");
 
@@ -28,7 +63,7 @@ function criarItem(insc) {
   } else if (insc.status === "ativo") {
     const btnQr = document.createElement("button");
     btnQr.className = "secundario";
-    btnQr.textContent = "Ver QR Code";
+    btnQr.textContent = "Ver ingresso";
 
     const btnCancelar = document.createElement("button");
     btnCancelar.className = "perigo";
@@ -38,24 +73,42 @@ function criarItem(insc) {
     acoes.append(btnQr, btnCancelar);
 
     const caixa = document.createElement("div");
-    caixa.className = "qr-caixa";
+    caixa.className = "qr-caixa ingresso-card";
     caixa.hidden = true;
     let gerado = false;
 
     btnQr.addEventListener("click", () => {
       caixa.hidden = !caixa.hidden;
       if (!caixa.hidden && !gerado) {
+        const cabecalho = document.createElement("div");
+        cabecalho.className = "ingresso-topo";
+
+        const rotulo = document.createElement("span");
+        rotulo.className = "ingresso-rotulo";
+        rotulo.textContent = "Credencial de acesso";
+
+        const tituloEvento = document.createElement("strong");
+        tituloEvento.textContent = insc.titulo;
+
+        cabecalho.append(rotulo, tituloEvento);
+
+        const participanteBox = criarBlocoParticipante();
+
         const alvo = document.createElement("div");
         alvo.className = "qr";
         new QRCode(alvo, { text: insc.codigo, width: 200, height: 200 });
 
+        const instrucao = document.createElement("span");
+        instrucao.className = "ingresso-dica";
+        instrucao.textContent = "Apresente este QR Code na entrada para check-in";
+
         const codigoTexto = document.createElement("small");
         codigoTexto.textContent = insc.codigo;
 
-        caixa.append(alvo, codigoTexto);
+        caixa.append(cabecalho, participanteBox, alvo, instrucao, codigoTexto);
         gerado = true;
       }
-      btnQr.textContent = caixa.hidden ? "Ver QR Code" : "Ocultar QR Code";
+      btnQr.textContent = caixa.hidden ? "Ver ingresso" : "Ocultar ingresso";
     });
 
     li.append(acoes, caixa);
@@ -92,12 +145,17 @@ document.addEventListener("inscricoes-mudaram", () => {
   if (!area.hidden) carregarInscricoes();
 });
 
-export async function iniciarInscricoes() {
+export async function iniciarInscricoes(participante = {}) {
+  participanteAtual = {
+    nome: participante.nome || "",
+    foto: participante.foto || "",
+  };
   area.hidden = false;
   await carregarInscricoes();
 }
 
 export function limparInscricoes() {
+  participanteAtual = { nome: "", foto: "" };
   area.hidden = true;
   lista.replaceChildren();
   msg.textContent = "";

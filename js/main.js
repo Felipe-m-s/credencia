@@ -6,6 +6,7 @@ import { iniciarPresenca, limparPresenca } from "./presenca.js";
 import { api } from "./api.js";
 
 const status = document.getElementById("status-usuario");
+const avatar = document.getElementById("avatar-usuario");
 const btnLogin = document.getElementById("btn-login");
 const btnSair = document.getElementById("btn-sair");
 const boasVindas = document.getElementById("boas-vindas");
@@ -18,6 +19,8 @@ observarUsuario(async (usuario) => {
   btnLogin.hidden = !!usuario;
   btnSair.hidden = !usuario;
   if (!usuario) {
+    avatar.hidden = true;
+    avatar.removeAttribute("src");
     status.textContent = "Você não está logado.";
     limparEventos();
     limparInscricoes();
@@ -25,13 +28,22 @@ observarUsuario(async (usuario) => {
     limparPresenca();
     return;
   }
+
+  if (usuario.photoURL) {
+    avatar.src = usuario.photoURL;
+    avatar.hidden = false;
+  }
+
   status.textContent = "Verificando sessão...";
   try {
     const token = await usuario.getIdToken();
     const { usuario: u } = await api("sessao.php", { method: "POST", token });
     status.textContent = `Logado como ${u.nome} (${u.perfil})`;
     await iniciarEventos(u.perfil);
-    await iniciarInscricoes();
+    await iniciarInscricoes({
+      nome: u.nome,
+      foto: usuario.photoURL || "",
+    });
     iniciarCheckin(u.perfil);
     iniciarPresenca(u.perfil);
   } catch (e) {

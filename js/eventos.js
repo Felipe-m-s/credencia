@@ -6,6 +6,39 @@ const form = document.getElementById("form-evento");
 const busca = document.getElementById("busca");
 const msg = document.getElementById("msg-eventos");
 
+function criarBarraVagas(inscritos, vagas) {
+  const total = Math.max(Number(vagas) || 0, 1);
+  const ocupadas = Math.max(Number(inscritos) || 0, 0);
+  const percentual = Math.min(100, Math.round((ocupadas / total) * 100));
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "vagas-barra";
+
+  const topo = document.createElement("div");
+  topo.className = "vagas-topo";
+  topo.innerHTML = `<span>${ocupadas}/${total} vagas ocupadas</span><span>${percentual}%</span>`;
+
+  const trilho = document.createElement("div");
+  trilho.className = "vagas-trilho";
+  trilho.setAttribute("role", "progressbar");
+  trilho.setAttribute("aria-valuenow", String(percentual));
+  trilho.setAttribute("aria-valuemin", "0");
+  trilho.setAttribute("aria-valuemax", "100");
+
+  const preenchimento = document.createElement("div");
+  preenchimento.className = "vagas-preenchimento";
+  if (percentual >= 100) {
+    preenchimento.classList.add("cheia");
+  } else if (percentual >= 80) {
+    preenchimento.classList.add("alerta");
+  }
+  preenchimento.style.width = `${percentual}%`;
+
+  trilho.append(preenchimento);
+  wrapper.append(topo, trilho);
+  return wrapper;
+}
+
 function criarItem(ev) {
   const li = document.createElement("li");
 
@@ -14,9 +47,9 @@ function criarItem(ev) {
 
   const info = document.createElement("div");
   info.className = "meta";
-  info.textContent = `${formatarData(ev.data_hora)} · ${ev.local} · ${ev.inscritos}/${ev.vagas} vagas ocupadas`;
+  info.textContent = `${formatarData(ev.data_hora)} · ${ev.local}`;
 
-  li.append(titulo, info);
+  li.append(titulo, info, criarBarraVagas(ev.inscritos, ev.vagas));
 
   if (ev.descricao) {
     const p = document.createElement("p");
