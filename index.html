@@ -1,97 +1,95 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="css/style.css" />
-    <title>Credencia</title>
-  </head>
-  <body>
-    <h1>Credencia</h1>
-    <p id="status-usuario">Você não está logado.</p>
-    <button id="btn-login">Entrar com Google</button>
-    <button id="btn-sair" hidden>Sair</button>
-    <hr />
-    <button id="btn-ping">Testar conexão com o banco</button>
-    <pre id="saida-ping"></pre>
-    <section id="area-eventos" hidden>
-      <hr />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Credencia</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <h1>Credencia</h1>
+      <div class="usuario">
+        <span id="status-usuario">Você não está logado.</span>
+        <button id="btn-login">Entrar com Google</button>
+        <button id="btn-sair" class="secundario" hidden>Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="boas-vindas" class="cartao">
+      <h2>Credenciamento de eventos com QR Code</h2>
+      <p>Organizadores criam eventos e fazem o check-in lendo o QR Code pela câmera.
+         Participantes se inscrevem e recebem o próprio QR Code.</p>
+      <p>Entre com sua conta Google para começar.</p>
+    </section>
+
+    <section id="area-eventos" class="cartao" hidden>
       <h2>Eventos</h2>
 
-      <form id="form-evento" hidden>
+      <form id="form-evento" class="formulario" hidden>
         <h3>Novo evento</h3>
-        <input
-          id="ev-titulo"
-          placeholder="Título"
-          required
-          maxlength="150"
-        /><br />
-        <input
-          id="ev-local"
-          placeholder="Local"
-          required
-          maxlength="190"
-        /><br />
-        <input id="ev-data" type="datetime-local" required />
-        <input
-          id="ev-vagas"
-          type="number"
-          min="1"
-          placeholder="Vagas"
-          required
-        /><br />
-        <textarea
-          id="ev-descricao"
-          placeholder="Descrição (opcional)"
-        ></textarea
-        ><br />
+        <label>Título
+          <input id="ev-titulo" required maxlength="150">
+        </label>
+        <label>Local
+          <input id="ev-local" required maxlength="190">
+        </label>
+        <div class="linha">
+          <label>Data e hora
+            <input id="ev-data" type="datetime-local" required>
+          </label>
+          <label>Vagas
+            <input id="ev-vagas" type="number" min="1" required>
+          </label>
+        </div>
+        <label>Descrição (opcional)
+          <textarea id="ev-descricao" rows="3"></textarea>
+        </label>
         <button type="submit">Criar evento</button>
       </form>
 
-      <input
-        id="busca"
-        type="search"
-        placeholder="Buscar por título ou local"
-      />
-      <p id="msg-eventos"></p>
+      <input id="busca" type="search" placeholder="Buscar por título ou local" aria-label="Buscar eventos">
+      <p id="msg-eventos" class="msg"></p>
       <ul id="lista-eventos"></ul>
     </section>
 
-    <section id="area-inscricoes" hidden>
-      <hr />
+    <section id="area-inscricoes" class="cartao" hidden>
       <h2>Minhas inscrições</h2>
-      <p id="msg-inscricoes"></p>
+      <p id="msg-inscricoes" class="msg"></p>
       <ul id="lista-inscricoes"></ul>
     </section>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <div class="duas-colunas">
+      <section id="area-checkin" class="cartao" hidden>
+        <h2>Check-in</h2>
+        <div id="resultado-checkin" role="status"></div>
+        <button id="btn-scanner">Abrir câmera</button>
+        <div id="leitor"></div>
+        <form id="form-codigo" class="codigo-manual">
+          <input id="codigo-manual" placeholder="Ou digite o código" maxlength="32" aria-label="Código da inscrição">
+          <button type="submit" class="secundario">Confirmar</button>
+        </form>
+      </section>
 
-    <section id="area-checkin" hidden>
-      <hr />
-      <h2>Check-in</h2>
-      <div id="resultado-checkin" role="status"></div>
-      <button id="btn-scanner">Abrir câmera</button>
-      <div id="leitor" style="max-width: 320px"></div>
-      <form id="form-codigo">
-        <input
-          id="codigo-manual"
-          placeholder="Ou digite o código"
-          maxlength="32"
-        />
-        <button type="submit">Confirmar</button>
-      </form>
-    </section>
+      <section id="area-presenca" class="cartao" hidden>
+        <h2>Presença ao vivo</h2>
+        <p class="contador"><strong id="total-presencas">0</strong> check-ins registrados</p>
+        <p id="msg-presenca" class="msg"></p>
+        <ul id="lista-presencas"></ul>
+      </section>
+    </div>
+  </main>
 
-    <section id="area-presenca" hidden>
-      <hr />
-      <h2>Presença ao vivo</h2>
-      <p>Check-ins registrados: <strong id="total-presencas">0</strong></p>
-      <p id="msg-presenca"></p>
-      <ul id="lista-presencas"></ul>
-    </section>
+  <footer>
+    <button id="btn-ping" class="secundario">Testar conexão com o banco</button>
+    <pre id="saida-ping"></pre>
+  </footer>
 
-    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-
-    <script type="module" src="js/main.js"></script>
-  </body>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
 </html>

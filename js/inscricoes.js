@@ -11,39 +11,56 @@ function criarItem(insc) {
   titulo.textContent = insc.titulo + (insc.status === "cancelado" ? " (cancelado)" : "");
 
   const info = document.createElement("div");
+  info.className = "meta";
   info.textContent = `${formatarData(insc.data_hora)} · ${insc.local}`;
 
   li.append(titulo, info);
 
+  const acoes = document.createElement("div");
+  acoes.className = "acoes";
+
   if (insc.checkin_em) {
-    const p = document.createElement("p");
-    p.textContent = `Presença confirmada em ${formatarData(insc.checkin_em)}`;
-    li.append(p);
+    const selo = document.createElement("span");
+    selo.className = "selo ok";
+    selo.textContent = `Presença confirmada em ${formatarData(insc.checkin_em)}`;
+    acoes.append(selo);
+    li.append(acoes);
   } else if (insc.status === "ativo") {
     const btnQr = document.createElement("button");
+    btnQr.className = "secundario";
     btnQr.textContent = "Ver QR Code";
 
     const btnCancelar = document.createElement("button");
+    btnCancelar.className = "perigo";
     btnCancelar.textContent = "Cancelar inscrição";
     btnCancelar.addEventListener("click", () => cancelarInscricao(insc.evento_id));
 
+    acoes.append(btnQr, btnCancelar);
+
     const caixa = document.createElement("div");
+    caixa.className = "qr-caixa";
     caixa.hidden = true;
     let gerado = false;
 
     btnQr.addEventListener("click", () => {
       caixa.hidden = !caixa.hidden;
       if (!caixa.hidden && !gerado) {
-        new QRCode(caixa, { text: insc.codigo, width: 200, height: 200 });
+        const alvo = document.createElement("div");
+        alvo.className = "qr";
+        new QRCode(alvo, { text: insc.codigo, width: 200, height: 200 });
+
         const codigoTexto = document.createElement("small");
         codigoTexto.textContent = insc.codigo;
-        caixa.append(codigoTexto);
+
+        caixa.append(alvo, codigoTexto);
         gerado = true;
       }
       btnQr.textContent = caixa.hidden ? "Ver QR Code" : "Ocultar QR Code";
     });
 
-    li.append(btnQr, btnCancelar, caixa);
+    li.append(acoes, caixa);
+  } else {
+    li.append(acoes);
   }
   return li;
 }

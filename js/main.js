@@ -8,11 +8,13 @@ import { api } from "./api.js";
 const status = document.getElementById("status-usuario");
 const btnLogin = document.getElementById("btn-login");
 const btnSair = document.getElementById("btn-sair");
+const boasVindas = document.getElementById("boas-vindas");
 
 btnLogin.addEventListener("click", () => loginGoogle().catch((e) => alert(e.message)));
 btnSair.addEventListener("click", sair);
 
 observarUsuario(async (usuario) => {
+  boasVindas.hidden = !!usuario;
   btnLogin.hidden = !!usuario;
   btnSair.hidden = !usuario;
   if (!usuario) {

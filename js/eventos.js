@@ -13,6 +13,7 @@ function criarItem(ev) {
   titulo.textContent = ev.titulo;
 
   const info = document.createElement("div");
+  info.className = "meta";
   info.textContent = `${formatarData(ev.data_hora)} · ${ev.local} · ${ev.inscritos}/${ev.vagas} vagas ocupadas`;
 
   li.append(titulo, info);
@@ -23,27 +24,35 @@ function criarItem(ev) {
     li.append(p);
   }
 
+  const acoes = document.createElement("div");
+  acoes.className = "acoes";
+
   if (Number(ev.inscrito) === 1) {
-    const aviso = document.createElement("span");
-    aviso.textContent = "Você está inscrito ✓ ";
-    li.append(aviso);
+    const selo = document.createElement("span");
+    selo.className = "selo ok";
+    selo.textContent = "Você está inscrito ✓";
+    acoes.append(selo);
   } else if (Number(ev.inscritos) >= Number(ev.vagas)) {
-    const aviso = document.createElement("span");
-    aviso.textContent = "Lotado ";
-    li.append(aviso);
+    const selo = document.createElement("span");
+    selo.className = "selo lotado";
+    selo.textContent = "Lotado";
+    acoes.append(selo);
   } else {
     const btn = document.createElement("button");
     btn.textContent = "Inscrever-se";
     btn.addEventListener("click", () => inscrever(ev.id));
-    li.append(btn);
+    acoes.append(btn);
   }
 
   if (Number(ev.meu) === 1) {
     const btn = document.createElement("button");
+    btn.className = "perigo";
     btn.textContent = "Cancelar evento";
     btn.addEventListener("click", () => cancelarEvento(ev.id));
-    li.append(btn);
+    acoes.append(btn);
   }
+
+  li.append(acoes);
   return li;
 }
 
