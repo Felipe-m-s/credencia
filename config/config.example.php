@@ -1,7 +1,7 @@
 <?php
 return [
     'db_host' => 'localhost',
-    'db_name' => 'eventos_qr',
+    'db_name' => 'credencia',
     'db_user' => 'root',
     'db_pass' => '',
     'firebase_project_id' => 'SEU_PROJECT_ID',
