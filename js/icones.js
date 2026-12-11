@@ -11,3 +11,21 @@ const SVGS = {
 export function icone(nome) {
   return SVGS[nome] || "";
 }
+
+export function criarMeta(dataTexto, local) {
+  const info = document.createElement("div");
+  info.className = "meta";
+
+  const data = document.createElement("span");
+  data.className = "meta-item";
+  data.innerHTML = icone("calendario");
+  data.append(` ${dataTexto}`);
+
+  const onde = document.createElement("span");
+  onde.className = "meta-item";
+  onde.innerHTML = icone("pin");
+  onde.append(` ${local}`);
+
+  info.append(data, onde);
+  return info;
+}
