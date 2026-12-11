@@ -1,8 +1,8 @@
 <div align="center">
 
-# Credencia
+# 🎟️ Credencia
 
-**Credenciamento de eventos com QR Code e lista de presença em tempo real.**
+**Credenciamento de eventos com QR Code e lista de presença em tempo real** ⚡
 
 [![Site publicado](https://img.shields.io/badge/site-online-2ea44f?style=flat-square)](https://martins-felipe.freedev.app)
 ![PHP](https://img.shields.io/badge/PHP-8-777BB4?style=flat-square&logo=php&logoColor=white)
@@ -12,77 +12,81 @@
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 
-[Site publicado](https://martins-felipe.freedev.app) · [Como rodar](#como-rodar-localmente) · [API](#referência-da-api) · [Arquitetura](#arquitetura)
+🌐 [Site publicado](https://martins-felipe.freedev.app) · 🚀 [Como rodar](#-como-rodar-localmente) · 🔌 [API](#-referência-da-api) · 🧩 [Arquitetura](#-arquitetura)
 
 </div>
 
-O organizador cria eventos e faz o check-in lendo o QR Code do participante pela câmera do celular. O participante se inscreve, recebe um ingresso com QR Code e vê sua presença confirmada. Enquanto o check-in acontece, o organizador acompanha a lista de presença **atualizando em tempo real**.
+O organizador cria eventos e faz o check-in lendo o QR Code do participante pela câmera do celular 📷. O participante se inscreve, recebe um ingresso com QR Code e vê sua presença confirmada ✅. Enquanto o check-in acontece, o organizador acompanha a lista de presença **atualizando em tempo real** ⚡.
 
-> Projeto final da disciplina de **Desenvolvimento Web I** (IFMG, Campus São João Evangelista).
+> 🎓 Projeto final da disciplina de **Desenvolvimento Web I** (IFMG, Campus São João Evangelista).
 
-## Índice
+## 📑 Índice
 
-- [Demonstração](#demonstração)
-- [O problema](#o-problema)
-- [Funcionalidades](#funcionalidades)
-- [Tecnologias](#tecnologias)
-- [Arquitetura](#arquitetura)
-- [Referência da API](#referência-da-api)
-- [Segurança](#segurança)
-- [Como rodar localmente](#como-rodar-localmente)
-- [Configuração](#configuração)
-- [Publicação em hospedagem](#publicação-em-hospedagem)
-- [Solução de problemas](#solução-de-problemas)
-- [Estrutura do projeto](#estrutura-do-projeto)
-- [Atendimento aos requisitos da atividade](#atendimento-aos-requisitos-da-atividade)
-- [Limitações conhecidas e próximos passos](#limitações-conhecidas-e-próximos-passos)
-- [Autor](#autor)
+- [📸 Demonstração](#-demonstração)
+- [🎯 O problema](#-o-problema)
+- [✨ Funcionalidades](#-funcionalidades)
+- [🧰 Tecnologias](#-tecnologias)
+- [🧩 Arquitetura](#-arquitetura)
+- [🔌 Referência da API](#-referência-da-api)
+- [🔒 Segurança](#-segurança)
+- [🚀 Como rodar localmente](#-como-rodar-localmente)
+- [🔧 Configuração](#-configuração)
+- [🌐 Publicação em hospedagem](#-publicação-em-hospedagem)
+- [🩺 Solução de problemas](#-solução-de-problemas)
+- [📁 Estrutura do projeto](#-estrutura-do-projeto)
+- [✅ Atendimento aos requisitos da atividade](#-atendimento-aos-requisitos-da-atividade)
+- [🔭 Limitações conhecidas e próximos passos](#-limitações-conhecidas-e-próximos-passos)
+- [👤 Autor](#-autor)
 
-## Demonstração
+## 📸 Demonstração
 
-**Site publicado:** https://martins-felipe.freedev.app
+🌐 **Site publicado:** https://martins-felipe.freedev.app
 
-**Vídeo de demonstração:** LINK-DO-VIDEO
+### 🖼️ Capturas de tela
 
-<!-- Coloque aqui 2 ou 3 prints (ou um GIF do fluxo de check-in): lista de eventos, ingresso com QR Code, painel de presença ao vivo. -->
+| 📅 Lista de eventos | 🎫 Ingresso com QR Code |
+| :---: | :---: |
+| ![Lista de eventos](docs/screenshots/eventos.png) | ![Ingresso com QR Code](docs/screenshots/ingresso.png) |
+| **📷 Check-in pela câmera** | **⚡ Presença ao vivo** |
+| ![Check-in pela câmera](docs/screenshots/checkin.png) | ![Presença ao vivo](docs/screenshots/presenca.png) |
 
-Para testar como **participante**, entre com qualquer conta Google. O perfil de **organizador** é liberado apenas para os e-mails configurados no servidor (veja [Configuração](#configuração)).
+👤 Para testar como **participante**, entre com qualquer conta Google. O perfil de **organizador** é liberado apenas para os e-mails configurados no servidor (veja [Configuração](#-configuração)).
 
-## O problema
+## 🎯 O problema
 
-Em minicursos, semanas acadêmicas e eventos de extensão, a lista de presença costuma ser uma folha de papel: demorada, difícil de conferir e sem número confiável no fim. O Credencia troca isso por inscrição online, um QR Code individual por inscrição e um check-in de poucos segundos, com controle de vagas e relatório de presença.
+Em minicursos, semanas acadêmicas e eventos de extensão, a lista de presença costuma ser uma folha de papel: demorada, difícil de conferir e sem número confiável no fim 📝. O Credencia troca isso por inscrição online, um QR Code individual por inscrição e um check-in de poucos segundos, com controle de vagas e relatório de presença.
 
-## Funcionalidades
+## ✨ Funcionalidades
 
 | Perfil | O que faz |
 | --- | --- |
-| Todos | Entrar com a conta Google; ver eventos ativos; buscar por título ou local |
-| Participante | Inscrever-se (com limite de vagas); ver o ingresso com QR Code; cancelar a inscrição antes do check-in |
-| Organizador | Criar, editar e cancelar os **próprios** eventos; fazer check-in lendo o QR Code (ou digitando o código); acompanhar a presença ao vivo |
+| 🌍 Todos | Entrar com a conta Google; ver eventos ativos; buscar por título ou local |
+| 🙋 Participante | Inscrever-se (com limite de vagas); ver o ingresso com QR Code; cancelar a inscrição antes do check-in |
+| 🧑‍💼 Organizador | Criar, editar e cancelar os **próprios** eventos; fazer check-in lendo o QR Code (ou digitando o código); acompanhar a presença ao vivo |
 
 A interface é dividida em abas: **Eventos**, **Ingressos**, **Check-in** e **Presença**. As duas últimas aparecem só para organizadores.
 
-### Regras aplicadas no servidor
+### 📏 Regras aplicadas no servidor
 
-- Nunca ultrapassar o número de vagas.
-- Uma inscrição por pessoa em cada evento.
-- Cada código vale **um único check-in**.
-- O organizador só faz check-in nos **seus** eventos.
-- Não é possível reduzir as vagas abaixo do número de inscritos.
-- Eventos cancelados somem da lista e não aceitam novas inscrições nem check-in.
-- A inscrição só pode ser cancelada enquanto o check-in não foi feito.
+- 🚫 Nunca ultrapassar o número de vagas.
+- 1️⃣ Uma inscrição por pessoa em cada evento.
+- 🎫 Cada código vale **um único check-in**.
+- 🔐 O organizador só faz check-in nos **seus** eventos.
+- 📉 Não é possível reduzir as vagas abaixo do número de inscritos.
+- ❌ Eventos cancelados somem da lista e não aceitam novas inscrições nem check-in.
+- ↩️ A inscrição só pode ser cancelada enquanto o check-in não foi feito.
 
-## Tecnologias
+## 🧰 Tecnologias
 
-- **Interface:** HTML5, CSS3 (tema claro/escuro, layout responsivo) e JavaScript com módulos ES, sem framework.
-- **Firebase (cliente):** Authentication (login com Google) e Cloud Firestore (presença em tempo real), usados diretamente pelo JavaScript.
-- **Servidor:** PHP 8 puro, com **PDO** e *prepared statements*.
-- **Banco relacional:** MySQL (MariaDB no desenvolvimento).
-- **Comunicação:** AJAX com `fetch()` e respostas em JSON.
-- **Bibliotecas:** [`qrcodejs`](https://github.com/davidshimjs/qrcodejs) (gera o QR Code) e [`html5-qrcode`](https://github.com/mebjas/html5-qrcode) (lê o QR Code pela câmera).
-- **Hospedagem:** InfinityFree (plano gratuito, com HTTPS).
+- 🎨 **Interface:** HTML5, CSS3 (tema claro/escuro, layout responsivo) e JavaScript com módulos ES, sem framework.
+- 🔥 **Firebase (cliente):** Authentication (login com Google) e Cloud Firestore (presença em tempo real), usados diretamente pelo JavaScript.
+- 🐘 **Servidor:** PHP 8 puro, com **PDO** e *prepared statements*.
+- 🗄️ **Banco relacional:** MySQL (MariaDB no desenvolvimento).
+- 🔄 **Comunicação:** AJAX com `fetch()` e respostas em JSON.
+- 📦 **Bibliotecas:** [`qrcodejs`](https://github.com/davidshimjs/qrcodejs) (gera o QR Code) e [`html5-qrcode`](https://github.com/mebjas/html5-qrcode) (lê o QR Code pela câmera).
+- ☁️ **Hospedagem:** InfinityFree (plano gratuito, com HTTPS).
 
-## Arquitetura
+## 🧩 Arquitetura
 
 ```mermaid
 flowchart LR
@@ -93,11 +97,11 @@ flowchart LR
     P -.->|chaves públicas para validar o token| G[Google]
 ```
 
-### Por que dois bancos de dados
+### 🤔 Por que dois bancos de dados
 
 Cada banco faz o que faz melhor, e nenhum é decorativo:
 
-| | Firebase | MySQL (via PHP + PDO) |
+| | 🔥 Firebase | 🗄️ MySQL (via PHP + PDO) |
 | --- | --- | --- |
 | **Guarda** | Contas de login (Authentication) e a lista de presenças ao vivo (Firestore, coleção `presencas`) | Usuários, eventos e inscrições, com chaves estrangeiras e restrições de unicidade |
 | **Por quê** | Login pronto e seguro, sem guardar senha; sincronização instantânea entre dispositivos | Dados relacionais, consistência, transações (controle de vagas) e consultas com junções e contagens |
@@ -105,7 +109,7 @@ Cada banco faz o que faz melhor, e nenhum é decorativo:
 
 Os dois se encontram no `firebase_uid`: o Firebase diz **quem é** a pessoa; o MySQL guarda **o que ela pode fazer** (perfil) e **o que ela fez** (inscrições e check-ins).
 
-### Modelo de dados (MySQL)
+### 🧬 Modelo de dados (MySQL)
 
 ```mermaid
 erDiagram
@@ -144,7 +148,7 @@ erDiagram
 
 Há ainda uma restrição `UNIQUE (evento_id, usuario_id)` em `inscricoes`, que garante uma inscrição por pessoa em cada evento. O esquema completo está em [`database/schema.sql`](database/schema.sql).
 
-### Fluxo do check-in
+### 🔁 Fluxo do check-in
 
 ```mermaid
 sequenceDiagram
@@ -164,15 +168,15 @@ sequenceDiagram
     F-->>N: onSnapshot atualiza o painel ao vivo
 ```
 
-1. O participante abre o ingresso: o QR Code contém só um código aleatório de 32 caracteres (`random_bytes`), sem dados pessoais.
-2. O organizador aponta a câmera. O JavaScript envia o código ao PHP por AJAX, junto com o token do Firebase.
-3. O PHP valida o token, confere se o evento é do organizador e grava `checkin_em` com `UPDATE ... WHERE checkin_em IS NULL`, o que impede check-in duplo mesmo com leituras simultâneas.
-4. O PHP devolve o nome do participante em JSON, e a tela mostra a confirmação.
-5. O JavaScript grava a presença no Firestore, e o painel do organizador, que escuta a coleção com `onSnapshot`, atualiza sozinho.
+1. 🎫 O participante abre o ingresso: o QR Code contém só um código aleatório de 32 caracteres (`random_bytes`), sem dados pessoais.
+2. 📷 O organizador aponta a câmera. O JavaScript envia o código ao PHP por AJAX, junto com o token do Firebase.
+3. 🛡️ O PHP valida o token, confere se o evento é do organizador e grava `checkin_em` com `UPDATE ... WHERE checkin_em IS NULL`, o que impede check-in duplo mesmo com leituras simultâneas.
+4. ✅ O PHP devolve o nome do participante em JSON, e a tela mostra a confirmação.
+5. ⚡ O JavaScript grava a presença no Firestore, e o painel do organizador, que escuta a coleção com `onSnapshot`, atualiza sozinho.
 
-O MySQL é a fonte da verdade. Se o Firestore falhar, o check-in continua válido e só o painel deixa de atualizar.
+💡 O MySQL é a fonte da verdade. Se o Firestore falhar, o check-in continua válido e só o painel deixa de atualizar.
 
-## Referência da API
+## 🔌 Referência da API
 
 Todas as rotas ficam em `api/`, respondem em JSON (`Content-Type: application/json`) e, exceto `ping.php`, exigem o cabeçalho `Authorization: Bearer <ID token do Firebase>`. Toda resposta tem o campo `ok` (`true` ou `false`); em caso de erro, o campo `erro` traz a mensagem.
 
@@ -186,7 +190,7 @@ Todas as rotas ficam em `api/`, respondem em JSON (`Content-Type: application/js
 | `POST` | `/api/checkin.php` | organizador | Registra o check-in a partir do `codigo` de 32 caracteres hexadecimais |
 | `GET` | `/api/ping.php` | público | Testa a conexão com o banco e devolve o total de eventos |
 
-Exemplo: criar um evento.
+📝 Exemplo: criar um evento.
 
 ```http
 POST /api/eventos.php
@@ -207,7 +211,7 @@ Content-Type: application/json
 { "ok": true, "id": 12 }
 ```
 
-Exemplo: check-in.
+📷 Exemplo: check-in.
 
 ```http
 POST /api/checkin.php
@@ -229,44 +233,44 @@ Content-Type: application/json
 }
 ```
 
-### Códigos de status
+### 🚦 Códigos de status
 
 | Status | Quando acontece |
 | --- | --- |
-| `200` / `201` | Sucesso (`201` ao criar evento ou inscrição) |
-| `400` | Ação desconhecida |
-| `401` | Token ausente, inválido ou expirado; sessão não iniciada |
-| `403` | Usuário não é organizador, ou o evento é de outro organizador |
-| `404` | Evento, inscrição ou código não encontrado |
-| `405` | Método HTTP não permitido |
-| `409` | Evento lotado, inscrição duplicada, check-in já feito ou evento cancelado |
-| `422` | Dados inválidos (campos do evento ou formato do código) |
-| `500` | Erro interno; os detalhes técnicos vão só para o log |
+| ✅ `200` / `201` | Sucesso (`201` ao criar evento ou inscrição) |
+| ⚠️ `400` | Ação desconhecida |
+| 🔑 `401` | Token ausente, inválido ou expirado; sessão não iniciada |
+| ⛔ `403` | Usuário não é organizador, ou o evento é de outro organizador |
+| 🔍 `404` | Evento, inscrição ou código não encontrado |
+| 🚷 `405` | Método HTTP não permitido |
+| ⚔️ `409` | Evento lotado, inscrição duplicada, check-in já feito ou evento cancelado |
+| 📋 `422` | Dados inválidos (campos do evento ou formato do código) |
+| 💥 `500` | Erro interno; os detalhes técnicos vão só para o log |
 
-## Segurança
+## 🔒 Segurança
 
-- **O servidor não confia no navegador.** O PHP valida a assinatura (RS256) do ID token do Firebase com as chaves públicas do Google, e confere projeto, emissor e validade. O `firebase_uid` nunca vem do cliente.
-- **Perfil decidido só no servidor:** apenas e-mails verificados da lista `organizadores` (arquivo de configuração) viram organizador.
-- **Controle de vagas à prova de concorrência:** a inscrição roda em transação com `SELECT ... FOR UPDATE` no evento.
-- **Check-in sem duplicidade:** o `UPDATE ... WHERE checkin_em IS NULL` é atômico.
-- **SQL Injection:** apenas *prepared statements* (`ATTR_EMULATE_PREPARES` desligado).
-- **XSS:** textos digitados por usuários entram na página com `textContent`, nunca como HTML.
-- **Firestore:** regras permitem ler e escrever `presencas` somente ao organizador, e proíbem apagar.
-- **Configuração fora do Git:** `config/config.local.php` está no `.gitignore`, e as pastas `config/` e `src/` bloqueiam acesso direto pelo navegador (`.htaccess`).
-- **QR Code sem dados pessoais:** o código é aleatório e não revela nome, e-mail nem evento.
-- Em produção, `debug` fica desligado, e os erros técnicos vão só para o log.
+- 🛡️ **O servidor não confia no navegador.** O PHP valida a assinatura (RS256) do ID token do Firebase com as chaves públicas do Google, e confere projeto, emissor e validade. O `firebase_uid` nunca vem do cliente.
+- 👑 **Perfil decidido só no servidor:** apenas e-mails verificados da lista `organizadores` (arquivo de configuração) viram organizador.
+- 🏁 **Controle de vagas à prova de concorrência:** a inscrição roda em transação com `SELECT ... FOR UPDATE` no evento.
+- 🔂 **Check-in sem duplicidade:** o `UPDATE ... WHERE checkin_em IS NULL` é atômico.
+- 💉 **SQL Injection:** apenas *prepared statements* (`ATTR_EMULATE_PREPARES` desligado).
+- 🧼 **XSS:** textos digitados por usuários entram na página com `textContent`, nunca como HTML.
+- 🔥 **Firestore:** regras permitem ler e escrever `presencas` somente ao organizador, e proíbem apagar.
+- 🙈 **Configuração fora do Git:** `config/config.local.php` está no `.gitignore`, e as pastas `config/` e `src/` bloqueiam acesso direto pelo navegador (`.htaccess`).
+- 🎲 **QR Code sem dados pessoais:** o código é aleatório e não revela nome, e-mail nem evento.
+- 🏭 Em produção, `debug` fica desligado, e os erros técnicos vão só para o log.
 
-> A configuração do Firebase em `js/firebase-config.js` (incluindo a `apiKey`) é pública por design nos apps web do Firebase. A proteção real está nas regras do Firestore e na validação do token no PHP.
+> 💡 A configuração do Firebase em `js/firebase-config.js` (incluindo a `apiKey`) é pública por design nos apps web do Firebase. A proteção real está nas regras do Firestore e na validação do token no PHP.
 
-## Como rodar localmente
+## 🚀 Como rodar localmente
 
-**Pré-requisitos:**
+**📋 Pré-requisitos:**
 
-- PHP 8 com as extensões `pdo_mysql`, `openssl`, `mbstring` e `json` (e, de preferência, `curl`)
-- MySQL ou MariaDB
-- Um projeto no Firebase
+- 🐘 PHP 8 com as extensões `pdo_mysql`, `openssl`, `mbstring` e `json` (e, de preferência, `curl`)
+- 🗄️ MySQL ou MariaDB
+- 🔥 Um projeto no Firebase
 
-**Passo a passo:**
+**👣 Passo a passo:**
 
 1. **Clone o repositório:**
 
@@ -275,11 +279,11 @@ Content-Type: application/json
    cd credencia
    ```
 
-2. **Firebase:** crie um projeto, ative **Authentication** (provedor Google) e o **Firestore**, e cadastre um app Web. Copie a configuração para `js/firebase-config.js`. Em *Authentication > Settings > Authorized domains*, confirme que `localhost` está liberado.
-3. **Regras do Firestore:** publique as regras do bloco abaixo, trocando o e-mail pelo do organizador.
-4. **Banco:** crie um banco (por exemplo, `credencia`, com `utf8mb4_unicode_ci`) e importe `database/schema.sql`.
-5. **Configuração:** copie `config/config.example.php` para `config/config.local.php` e preencha os dados do banco, o `firebase_project_id` e o e-mail em `organizadores`.
-6. **Servidor:**
+2. 🔥 **Firebase:** crie um projeto, ative **Authentication** (provedor Google) e o **Firestore**, e cadastre um app Web. Copie a configuração para `js/firebase-config.js`. Em *Authentication > Settings > Authorized domains*, confirme que `localhost` está liberado.
+3. 📜 **Regras do Firestore:** publique as regras do bloco abaixo, trocando o e-mail pelo do organizador.
+4. 🗄️ **Banco:** crie um banco (por exemplo, `credencia`, com `utf8mb4_unicode_ci`) e importe `database/schema.sql`.
+5. 🔧 **Configuração:** copie `config/config.example.php` para `config/config.local.php` e preencha os dados do banco, o `firebase_project_id` e o e-mail em `organizadores`.
+6. ▶️ **Servidor:**
 
    ```
    php -S localhost:8000
@@ -307,9 +311,9 @@ service cloud.firestore {
 }
 ```
 
-A câmera só funciona em `localhost` ou em HTTPS.
+📷 A câmera só funciona em `localhost` ou em HTTPS.
 
-## Configuração
+## 🔧 Configuração
 
 Todas as opções do servidor ficam em `config/config.local.php` (modelo em [`config/config.example.php`](config/config.example.php)):
 
@@ -323,35 +327,35 @@ Todas as opções do servidor ficam em `config/config.local.php` (modelo em [`co
 | `organizadores` | Lista de e-mails Google com perfil de organizador (o e-mail precisa estar verificado) | `['voce@gmail.com']` |
 | `debug` | Inclui o campo `detalhe` nas respostas de erro. **Use `false` em produção** | `true` |
 
-Para dar o perfil de organizador a alguém, adicione o e-mail em `organizadores` e peça para a pessoa entrar de novo. O perfil só é promovido, nunca rebaixado automaticamente.
+👑 Para dar o perfil de organizador a alguém, adicione o e-mail em `organizadores` e peça para a pessoa entrar de novo. O perfil só é promovido, nunca rebaixado automaticamente.
 
-## Publicação em hospedagem
+## 🌐 Publicação em hospedagem
 
 O projeto roda em qualquer hospedagem PHP com MySQL e Apache (`mod_rewrite` ativo). O passo a passo usado na InfinityFree:
 
-1. Crie o banco MySQL no painel e importe `database/schema.sql` pelo phpMyAdmin.
-2. Envie os arquivos para a pasta `htdocs` por FTP ou pelo gerenciador de arquivos, **sem** o `config/config.local.php`.
-3. Crie `config/config.local.php` direto no servidor, com os dados do banco da hospedagem e `'debug' => false`.
-4. No Firebase, adicione o domínio do site em *Authentication > Settings > Authorized domains*.
-5. Garanta que a pasta `config/` tenha permissão de escrita: o PHP guarda ali um cache das chaves públicas do Google (`google_certs.json`, ignorado pelo Git).
-6. Acesse o site por **HTTPS**, necessário para a câmera funcionar.
+1. 🗄️ Crie o banco MySQL no painel e importe `database/schema.sql` pelo phpMyAdmin.
+2. 📤 Envie os arquivos para a pasta `htdocs` por FTP ou pelo gerenciador de arquivos, **sem** o `config/config.local.php`.
+3. 🔧 Crie `config/config.local.php` direto no servidor, com os dados do banco da hospedagem e `'debug' => false`.
+4. 🔥 No Firebase, adicione o domínio do site em *Authentication > Settings > Authorized domains*.
+5. ✍️ Garanta que a pasta `config/` tenha permissão de escrita: o PHP guarda ali um cache das chaves públicas do Google (`google_certs.json`, ignorado pelo Git).
+6. 🔒 Acesse o site por **HTTPS**, necessário para a câmera funcionar.
 
 O `.htaccess` da raiz repassa o cabeçalho `Authorization` ao PHP, o que muitas hospedagens compartilhadas bloqueiam por padrão.
 
-## Solução de problemas
+## 🩺 Solução de problemas
 
 | Sintoma | Causa provável e solução |
 | --- | --- |
-| `Token inválido` logo após o login | Confira se `firebase_project_id` é igual ao `projectId` de `js/firebase-config.js`. Com `debug` ligado, o campo `detalhe` da resposta mostra o motivo exato |
-| `detalhe` falando em token expirado ou "emitido no futuro" | O relógio do computador ou do servidor está desajustado; sincronize a data e a hora |
-| `Token ausente` mesmo logado | A hospedagem não repassa o cabeçalho `Authorization`; confirme que o `.htaccess` da raiz foi enviado e que o `mod_rewrite` está ativo |
-| Login com Google falha ou fecha a janela | O domínio não está em *Authorized domains* no Firebase |
-| Painel de presença com "Não foi possível ler o painel" | As regras do Firestore não foram publicadas, ou o e-mail logado não está na lista da função `organizador()` |
-| Câmera não abre | O navegador só libera a câmera em `localhost` ou HTTPS, e a permissão precisa ser concedida |
-| `Falha na conexão com o banco` no diagnóstico | Dados do banco errados em `config.local.php`, ou o schema não foi importado |
-| Não aparece a aba Check-in | A conta não está em `organizadores`, ou o e-mail do Google não está verificado |
+| 🔑 `Token inválido` logo após o login | Confira se `firebase_project_id` é igual ao `projectId` de `js/firebase-config.js`. Com `debug` ligado, o campo `detalhe` da resposta mostra o motivo exato |
+| ⏰ `detalhe` falando em token expirado ou "emitido no futuro" | O relógio do computador ou do servidor está desajustado; sincronize a data e a hora |
+| 🚫 `Token ausente` mesmo logado | A hospedagem não repassa o cabeçalho `Authorization`; confirme que o `.htaccess` da raiz foi enviado e que o `mod_rewrite` está ativo |
+| 🪟 Login com Google falha ou fecha a janela | O domínio não está em *Authorized domains* no Firebase |
+| 📡 Painel de presença com "Não foi possível ler o painel" | As regras do Firestore não foram publicadas, ou o e-mail logado não está na lista da função `organizador()` |
+| 📷 Câmera não abre | O navegador só libera a câmera em `localhost` ou HTTPS, e a permissão precisa ser concedida |
+| 🗄️ `Falha na conexão com o banco` no diagnóstico | Dados do banco errados em `config.local.php`, ou o schema não foi importado |
+| 👀 Não aparece a aba Check-in | A conta não está em `organizadores`, ou o e-mail do Google não está verificado |
 
-## Estrutura do projeto
+## 📁 Estrutura do projeto
 
 ```
 .
@@ -361,10 +365,11 @@ O `.htaccess` da raiz repassa o cabeçalho `Authorization` ao PHP, o que muitas 
 ├── api/                  Endpoints PHP (sessao, eventos, inscricoes, checkin, ping)
 ├── src/                  Classes e funções do servidor (Database, Auth, FirebaseAuth, Helpers)
 ├── config/               Configuração (o arquivo local não vai para o Git)
-└── database/schema.sql   Esquema do MySQL
+├── database/schema.sql   Esquema do MySQL
+└── docs/screenshots/     Capturas de tela usadas neste README
 ```
 
-## Atendimento aos requisitos da atividade
+## ✅ Atendimento aos requisitos da atividade
 
 | Requisito | Onde está |
 | --- | --- |
@@ -375,16 +380,16 @@ O `.htaccess` da raiz repassa o cabeçalho `Authorization` ao PHP, o que muitas 
 | AJAX | `js/api.js` e `js/servidor.js`, com `fetch()` |
 | Mínimo de 3 requisitos funcionais | Autenticação, cadastro/edição/cancelamento de eventos, consulta e busca, inscrição com QR Code, check-in e presença ao vivo |
 
-## Limitações conhecidas e próximos passos
+## 🔭 Limitações conhecidas e próximos passos
 
-- As regras do Firestore não consultam o MySQL, por isso repetem a lista de organizadores. O ideal seria usar *custom claims* do Firebase.
-- A presença no Firestore é gravada pelo navegador do organizador depois do check-in no PHP. Se a rede cair nesse intervalo, o painel pode ficar sem uma linha que o MySQL tem.
-- O painel de presença mostra os 50 check-ins mais recentes.
-- Não há testes automatizados.
-- O plano gratuito da hospedagem pode mostrar uma verificação anti-robô no primeiro acesso.
-- Ideias futuras: certificado de participação em PDF, exportação da lista de presença em CSV, edição de perfil de usuário pela interface e leitura de QR Code em lote.
+- 🔗 As regras do Firestore não consultam o MySQL, por isso repetem a lista de organizadores. O ideal seria usar *custom claims* do Firebase.
+- 📶 A presença no Firestore é gravada pelo navegador do organizador depois do check-in no PHP. Se a rede cair nesse intervalo, o painel pode ficar sem uma linha que o MySQL tem.
+- 🔢 O painel de presença mostra os 50 check-ins mais recentes.
+- 🧪 Não há testes automatizados.
+- 🤖 O plano gratuito da hospedagem pode mostrar uma verificação anti-robô no primeiro acesso.
+- 💡 Ideias futuras: certificado de participação em PDF, exportação da lista de presença em CSV, edição de perfil de usuário pela interface e leitura de QR Code em lote.
 
-## Autor
+## 👤 Autor
 
 <div align="center">
 
