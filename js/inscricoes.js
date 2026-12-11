@@ -1,5 +1,5 @@
 import { chamar, formatarData } from "./servidor.js";
-import { icone } from "./icones.js";
+import { icone, criarMeta } from "./icones.js";
 import { mostrarSkeleton } from "./skeleton.js";
 import { mostrarToast } from "./toast.js";
 import { confirmarAcao } from "./modal.js";
@@ -50,12 +50,7 @@ function criarItem(insc) {
   const titulo = document.createElement("strong");
   titulo.textContent = insc.titulo + (insc.status === "cancelado" ? " (cancelado)" : "");
 
-  const info = document.createElement("div");
-  info.className = "meta";
-  info.innerHTML = `
-    <span class="meta-item">${icone("calendario")} ${formatarData(insc.data_hora)}</span>
-    <span class="meta-item">${icone("pin")} ${insc.local}</span>
-  `;
+  const info = criarMeta(formatarData(insc.data_hora), insc.local);
 
   li.append(titulo, info);
 
