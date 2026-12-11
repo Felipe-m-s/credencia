@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
     />
     <title>Credencia</title>
-    <link rel="stylesheet" href="css/style.css?v=13" />
+    <link rel="stylesheet" href="css/style.css?v=14" />
   </head>
   <body>
     <header class="topo">
@@ -77,9 +77,10 @@
               >Data e hora
               <input id="ev-data" type="datetime-local" required />
             </label>
-            <label
-              >Vagas
+            <label>
+              Vagas
               <input id="ev-vagas" type="number" min="1" required />
+              <span id="erro-vagas" class="erro-campo" role="alert" hidden></span>
             </label>
           </div>
           <label

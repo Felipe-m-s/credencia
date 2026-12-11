@@ -1183,3 +1183,12 @@ button.perigo-cheio {
 }
 
 .formulario.editando h3 { color: var(--primaria); }
+
+.erro-campo {
+  color: var(--erro-tx, #b91c1c);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+input.invalido {
+  border-color: var(--erro-tx, #b91c1c);
+}

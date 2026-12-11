@@ -25,7 +25,8 @@ function sairDaEdicao() {
   tituloForm.textContent = "Novo evento";
   btnSalvar.textContent = "Criar evento";
   btnCancelarEdicao.hidden = true;
-  campoVagas.min = "1";
+  minimoVagas = 1;
+  limparErroVagas();
 }
 
 function iniciarEdicao(ev) {
@@ -34,7 +35,8 @@ function iniciarEdicao(ev) {
   document.getElementById("ev-local").value = ev.local;
   document.getElementById("ev-data").value = ev.data_hora.replace(" ", "T").slice(0, 16);
   campoVagas.value = ev.vagas;
-  campoVagas.min = String(Math.max(1, Number(ev.inscritos) || 0));
+  minimoVagas = Math.max(1, Number(ev.inscritos) || 0);
+  limparErroVagas();
   document.getElementById("ev-descricao").value = ev.descricao || "";
 
   form.classList.add("editando");
@@ -80,6 +82,24 @@ function criarBarraVagas(inscritos, vagas) {
   wrapper.append(topo, trilho);
   return wrapper;
 }
+
+const erroVagas = document.getElementById("erro-vagas");
+let minimoVagas = 1;
+
+function mostrarErroVagas(texto) {
+  erroVagas.textContent = texto;
+  erroVagas.hidden = false;
+  campoVagas.classList.add("invalido");
+  campoVagas.focus();
+}
+
+function limparErroVagas() {
+  erroVagas.hidden = true;
+  erroVagas.textContent = "";
+  campoVagas.classList.remove("invalido");
+}
+
+campoVagas.addEventListener("input", limparErroVagas);
 
 function criarItem(ev) {
   const li = document.createElement("li");
@@ -204,6 +224,13 @@ async function cancelarEvento(id) {
 
 form.addEventListener("submit", async (evento) => {
   evento.preventDefault();
+  limparErroVagas();
+  if (editandoId !== null && Number(campoVagas.value) < minimoVagas) {
+    mostrarErroVagas(
+      `Este evento já tem ${minimoVagas} inscrito(s). O mínimo de vagas é ${minimoVagas}.`
+    );
+    return;
+  }
   const dados = {
     titulo: document.getElementById("ev-titulo").value,
     local: document.getElementById("ev-local").value,
@@ -211,6 +238,7 @@ form.addEventListener("submit", async (evento) => {
     vagas: campoVagas.value,
     descricao: document.getElementById("ev-descricao").value,
   };
+
   const editando = editandoId !== null;
   btnSalvar.disabled = true;
   try {
@@ -226,7 +254,11 @@ form.addEventListener("submit", async (evento) => {
       await carregar();
     }
   } catch (e) {
-    mostrarToast(e.message, "erro");
+    if (/vagas/i.test(e.message)) {
+      mostrarErroVagas(e.message);
+    } else {
+      mostrarToast(e.message, "erro");
+    }
   } finally {
     btnSalvar.disabled = false;
   }
