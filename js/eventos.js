@@ -1,5 +1,5 @@
 import { chamar, formatarData } from "./servidor.js";
-import { icone } from "./icones.js";
+import { icone, criarMeta } from "./icones.js";
 import { mostrarSkeleton } from "./skeleton.js";
 import { mostrarToast } from "./toast.js";
 import { confirmarAcao } from "./modal.js";
@@ -10,6 +10,43 @@ const lista = document.getElementById("lista-eventos");
 const form = document.getElementById("form-evento");
 const busca = document.getElementById("busca");
 const msg = document.getElementById("msg-eventos");
+
+const tituloForm = document.getElementById("titulo-form-evento");
+const btnSalvar = document.getElementById("btn-salvar-evento");
+const btnCancelarEdicao = document.getElementById("btn-cancelar-edicao");
+const campoVagas = document.getElementById("ev-vagas");
+
+let editandoId = null;
+
+function sairDaEdicao() {
+  editandoId = null;
+  form.reset();
+  form.classList.remove("editando");
+  tituloForm.textContent = "Novo evento";
+  btnSalvar.textContent = "Criar evento";
+  btnCancelarEdicao.hidden = true;
+  campoVagas.min = "1";
+}
+
+function iniciarEdicao(ev) {
+  editandoId = ev.id;
+  document.getElementById("ev-titulo").value = ev.titulo;
+  document.getElementById("ev-local").value = ev.local;
+  document.getElementById("ev-data").value = ev.data_hora.replace(" ", "T").slice(0, 16);
+  campoVagas.value = ev.vagas;
+  campoVagas.min = String(Math.max(1, Number(ev.inscritos) || 0));
+  document.getElementById("ev-descricao").value = ev.descricao || "";
+
+  form.classList.add("editando");
+  tituloForm.textContent = "Editar evento";
+  btnSalvar.textContent = "Salvar alterações";
+  btnCancelarEdicao.hidden = false;
+
+  form.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById("ev-titulo").focus({ preventScroll: true });
+}
+
+btnCancelarEdicao.addEventListener("click", sairDaEdicao);
 
 function criarBarraVagas(inscritos, vagas) {
   const total = Math.max(Number(vagas) || 0, 1);
@@ -50,12 +87,7 @@ function criarItem(ev) {
   const titulo = document.createElement("strong");
   titulo.textContent = ev.titulo;
 
-  const info = document.createElement("div");
-  info.className = "meta";
-  info.innerHTML = `
-    <span class="meta-item">${icone("calendario")} ${formatarData(ev.data_hora)}</span>
-    <span class="meta-item">${icone("pin")} ${ev.local}</span>
-  `;
+  const info = criarMeta(formatarData(ev.data_hora), ev.local);
 
   li.append(titulo, info, criarBarraVagas(ev.inscritos, ev.vagas));
 
@@ -86,6 +118,12 @@ function criarItem(ev) {
   }
 
   if (Number(ev.meu) === 1) {
+    const btnEditar = document.createElement("button");
+    btnEditar.className = "secundario";
+    btnEditar.textContent = "Editar";
+    btnEditar.addEventListener("click", () => iniciarEdicao(ev));
+    acoes.append(btnEditar);
+
     const btn = document.createElement("button");
     btn.className = "perigo";
     btn.textContent = "Cancelar evento";
@@ -153,6 +191,7 @@ async function cancelarEvento(id) {
     textoCancelar: "Manter evento",
   });
   if (!ok) return;
+  if (editandoId === id) sairDaEdicao();
 
   try {
     await chamar("eventos.php", { method: "POST", corpo: { acao: "cancelar", id } });
@@ -165,23 +204,31 @@ async function cancelarEvento(id) {
 
 form.addEventListener("submit", async (evento) => {
   evento.preventDefault();
+  const dados = {
+    titulo: document.getElementById("ev-titulo").value,
+    local: document.getElementById("ev-local").value,
+    data_hora: document.getElementById("ev-data").value,
+    vagas: campoVagas.value,
+    descricao: document.getElementById("ev-descricao").value,
+  };
+  const editando = editandoId !== null;
+  btnSalvar.disabled = true;
   try {
     await chamar("eventos.php", {
       method: "POST",
-      corpo: {
-        acao: "criar",
-        titulo: document.getElementById("ev-titulo").value,
-        local: document.getElementById("ev-local").value,
-        data_hora: document.getElementById("ev-data").value,
-        vagas: document.getElementById("ev-vagas").value,
-        descricao: document.getElementById("ev-descricao").value,
-      },
+      corpo: editando ? { acao: "editar", id: editandoId, ...dados } : { acao: "criar", ...dados },
     });
-    form.reset();
-    mostrarToast("Evento criado!", "sucesso");
-    await carregar();
+    sairDaEdicao();
+    mostrarToast(editando ? "Evento atualizado!" : "Evento criado!", "sucesso");
+    if (editando) {
+      document.dispatchEvent(new Event("inscricoes-mudaram"));
+    } else {
+      await carregar();
+    }
   } catch (e) {
     mostrarToast(e.message, "erro");
+  } finally {
+    btnSalvar.disabled = false;
   }
 });
 
@@ -202,6 +249,7 @@ export async function iniciarEventos(perfil) {
 }
 
 export function limparEventos() {
+  sairDaEdicao();
   area.hidden = true;
   lista.replaceChildren();
   msg.textContent = "";

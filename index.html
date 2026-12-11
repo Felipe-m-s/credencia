@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
     />
     <title>Credencia</title>
-    <link rel="stylesheet" href="css/style.css?v=12" />
+    <link rel="stylesheet" href="css/style.css?v=13" />
   </head>
   <body>
     <header class="topo">
@@ -63,7 +63,7 @@
         <h2>Eventos</h2>
 
         <form id="form-evento" class="formulario" hidden>
-          <h3>Novo evento</h3>
+          <h3 id="titulo-form-evento">Novo evento</h3>
           <label
             >Título
             <input id="ev-titulo" required maxlength="150" />
@@ -86,7 +86,12 @@
             >Descrição (opcional)
             <textarea id="ev-descricao" rows="3"></textarea>
           </label>
-          <button type="submit">Criar evento</button>
+          <div class="acoes">
+            <button type="submit" id="btn-salvar-evento">Criar evento</button>
+            <button type="button" id="btn-cancelar-edicao" class="secundario" hidden>
+              Cancelar edição
+            </button>
+          </div>
         </form>
 
         <input
