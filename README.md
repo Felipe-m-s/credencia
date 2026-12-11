@@ -83,7 +83,7 @@ A interface é dividida em abas: **Eventos**, **Ingressos**, **Check-in** e **Pr
 
 ## 🧰 Tecnologias
 
-- 🎨 **Interface:** HTML5, CSS3 (tema claro/escuro, layout responsivo) e JavaScript com módulos ES, sem framework.
+- 🎨 **Interface:** HTML5, CSS3 (tema escuro, layout responsivo) e JavaScript com módulos ES, sem framework.
 - 🔥 **Firebase (cliente):** Authentication (login com Google) e Cloud Firestore (presença em tempo real), usados diretamente pelo JavaScript.
 - 🐘 **Servidor:** PHP 8 puro, com **PDO** e *prepared statements*.
 - 🗄️ **Banco relacional:** MySQL (MariaDB no desenvolvimento).
@@ -365,7 +365,7 @@ O `.htaccess` da raiz repassa o cabeçalho `Authorization` ao PHP, o que muitas 
 ```
 .
 ├── index.html            Interface (abas: Eventos, Ingressos, Check-in, Presença)
-├── css/style.css         Estilos (responsivo, tema claro/escuro)
+├── css/style.css         Estilos (responsivo, tema escuro)
 ├── js/                   Módulos do cliente (auth, eventos, inscrições, check-in, presença...)
 ├── api/                  Endpoints PHP (sessao, eventos, inscricoes, checkin, ping)
 ├── src/                  Classes e funções do servidor (Database, Auth, FirebaseAuth, Helpers)
@@ -392,6 +392,7 @@ O `.htaccess` da raiz repassa o cabeçalho `Authorization` ao PHP, o que muitas 
 - 🔢 O painel de presença mostra os 50 check-ins mais recentes.
 - 🧪 Não há testes automatizados.
 - 🤖 O plano gratuito da hospedagem pode mostrar uma verificação anti-robô no primeiro acesso.
+- 🌗 Hoje a interface tem apenas o tema escuro. Um próximo passo é adicionar o tema claro, com alternância manual e respeito à preferência do sistema.
 - 💡 Ideias futuras: certificado de participação em PDF, exportação da lista de presença em CSV, edição de perfil de usuário pela interface e leitura de QR Code em lote.
 
 ## 👤 Autor
