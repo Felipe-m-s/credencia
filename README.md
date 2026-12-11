@@ -44,11 +44,16 @@ O organizador cria eventos e faz o check-in lendo o QR Code do participante pela
 
 ### 🖼️ Capturas de tela
 
-| 📅 Lista de eventos | 🎫 Ingresso com QR Code |
-| :---: | :---: |
-| ![Lista de eventos](docs/screenshots/eventos.png) | ![Ingresso com QR Code](docs/screenshots/ingresso.png) |
-| **📷 Check-in pela câmera** | **⚡ Presença ao vivo** |
-| ![Check-in pela câmera](docs/screenshots/checkin.png) | ![Presença ao vivo](docs/screenshots/presenca.png) |
+<table>
+  <tr>
+    <td align="center"><b>📅 Lista de eventos</b><br><br><img src="docs/screenshots/eventos.png" width="380" alt="Lista de eventos"></td>
+    <td align="center"><b>🎫 Ingresso com QR Code</b><br><br><img src="docs/screenshots/ingresso.png" width="380" alt="Ingresso com QR Code"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>📷 Check-in pela câmera</b><br><br><img src="docs/screenshots/checkin.png" width="380" alt="Check-in pela câmera"></td>
+    <td align="center"><b>⚡ Presença ao vivo</b><br><br><img src="docs/screenshots/presenca.png" width="380" alt="Presença ao vivo"></td>
+  </tr>
+</table>
 
 👤 Para testar como **participante**, entre com qualquer conta Google. O perfil de **organizador** é liberado apenas para os e-mails configurados no servidor (veja [Configuração](#-configuração)).
 
